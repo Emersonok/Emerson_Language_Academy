@@ -1,15 +1,32 @@
-# Emerson Language Academy — v0.1
+# Emerson Language Academy
 
-Initial testing release: email-code login, administrator-created student accounts, enable/disable, student dashboard, logout. No public signup. Next.js / TypeScript / Tailwind and FastAPI / SQLAlchemy / PostgreSQL. Database schema is initialized on startup; formal Alembic migrations are not yet implemented.
+English and French learning portal built with Next.js, TypeScript, Tailwind, FastAPI, SQLAlchemy and PostgreSQL.
 
-## Upload from tablet
-Extract the ZIP. Upload the contents (not the ZIP itself) to the GitHub repository, preserving frontend and backend folders. If your browser cannot upload folders, use GitHub's Create new file feature with the full relative paths, or a Git client. Do not upload credentials.
+Students sign in with an active email address registered by the teacher. Anyone who knows a registered student email can use that student account. There is no public registration. The administrator uses Google Sign-In and can add, list, disable, reactivate and remove student accounts. Disabling or removing a student revokes all of their sessions.
 
-## Deployment (free testing only)
-1. Neon: create a free project, copy the PostgreSQL connection string (SSL required).
-2. Resend: create a sending API key. Without a verified domain, use onboarding@resend.dev and only the email associated with your Resend account for testing. For real students a verified domain is required.
-3. Render: create a Blueprint from this repo using render.yaml, or create a free Python web service with root backend, build `pip install -r requirements.txt`, start `uvicorn main:app --host 0.0.0.0 --port $PORT`. Set ADMIN_EMAIL=speakup709@gmail.com, DATABASE_URL, RESEND_API_KEY, EMAIL_FROM. Generate strong random AUTH_SECRET and PROXY_SECRET (at least 32 characters); Blueprint generates them. Set secrets directly in dashboard, never GitHub or chat. Check /health.
-4. Vercel: import repo, set root directory frontend, Next.js preset. Set BACKEND_URL to Render HTTPS origin and PROXY_SECRET to the exact Render value. Deploy. Vercel Hobby is for personal noncommercial testing; for commercial teaching use choose a suitable hosting plan/provider before launch. Render free may sleep; retry after cold start.
-5. Open frontend HTTPS URL. Request admin code, verify, add a student, sign out. Test invalid codes, protected routes, logout and disabled accounts. Student email delivery requires verified sending domain. No real student data until tested and privacy/security review completed.
+## Update the existing deployment
 
-Security: same-origin proxy, HttpOnly Secure session cookie, HMAC-hashed codes and session tokens, five attempts per code, 60-second per-account cooldown, ten-minute expiry, seven-day sessions, server-side role checks. Further production hardening: global/IP rate limits, audit logs, monitoring, formal migrations and privacy policy. No credentials included. Dependency ranges need resolution and review before production. This source has not been deployed or end-to-end tested.
+Set the production environment variables before merging this change so the connected GitHub deployments can use them.
+
+| Service | Variable | Value |
+| --- | --- | --- |
+| Render | `ADMIN_EMAIL` | `emersonok52@gmail.com`, the selected Google administrator account |
+| Render | `GOOGLE_CLIENT_ID` | `705720268182-20c2nh56t11mevtg1jlupm3h1v38lfmv.apps.googleusercontent.com` (also defined in the Blueprint) |
+| Render | `DATABASE_URL`, `AUTH_SECRET`, `PROXY_SECRET` | Existing Neon connection string and secrets |
+| Vercel | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | The same public Client ID, set for Production and available at build time |
+| Vercel | `BACKEND_URL`, `PROXY_SECRET` | Existing Render HTTPS origin and matching proxy secret |
+
+On Render, use **Save only** if available to stage configuration for the next deployment. After the new backend is live, remove `RESEND_API_KEY` and `EMAIL_FROM` from the existing service. Keep credentials in the hosting dashboards.
+
+In Google Cloud, check that the OAuth web client lists `https://emerson-language-academy.vercel.app` under **Authorized JavaScript origins**. If the OAuth app is in testing mode, add the administrator account as a test user. For a preview or local Google sign-in test, explicitly authorize its exact origin and set the frontend Client ID for that environment. The popup uses Google Identity Services and the server verifies the signed ID token. This flow uses the public Client ID and does not need a Google client secret or a redirect URI.
+
+The backend keeps the existing PostgreSQL accounts and session schema. On startup it removes the obsolete verification-code table and creates the configured administrator row if absent. If that email already belongs to a student, resolve the account conflict before cutover. Everyone signs in again after the change because the new session hashes are bound to their authentication role. Previous administrator rows have no administrator access. Sessions use Secure, HttpOnly, SameSite=Lax cookies and expire after seven days. Backend authorization checks the session and active account on protected requests, and the frontend proxy enforces same-origin requests for writes.
+
+## Verify the rollout
+
+1. Check the Render `/health` endpoint and open the production Vercel URL.
+2. Select **Sign in with Google**, choose the configured administrator account, and check that the dashboard loads. Sign out and verify another Google account is denied.
+3. Add a test student. In a separate browser session, use the registered email to sign in, then verify that disabling the account signs the student out on their next protected request and prevents future sign-ins.
+4. Reactivate the student, sign in again, then remove the test student and verify the session is revoked and the email is no longer registered.
+
+For local development, use an isolated PostgreSQL database. Install `backend/requirements.txt`, supply the Render variables locally, and run `uvicorn main:app --app-dir backend --port 8000`. In `frontend`, run `npm install` and `npm run dev` with the Vercel variables and a `BACKEND_URL` pointing to the local backend. Run `npm run build` for the production build.

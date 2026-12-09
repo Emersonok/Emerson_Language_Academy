@@ -12,10 +12,8 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
-      - key: RESEND_API_KEY
-        sync: false
-      - key: EMAIL_FROM
-        sync: false
+      - key: GOOGLE_CLIENT_ID
+        value: 705720268182-20c2nh56t11mevtg1jlupm3h1v38lfmv.apps.googleusercontent.com
       - key: AUTH_SECRET
         generateValue: true
       - key: PROXY_SECRET
