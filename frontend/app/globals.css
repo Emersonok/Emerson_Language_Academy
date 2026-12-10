@@ -68,3 +68,4 @@ header { gap: 12px; }
 .mind-game table { width: 100%; text-align: left; border-collapse: collapse; }
 .mind-game th, .mind-game td { padding: 10px; border-bottom: 1px solid #dce5e0; overflow-wrap: anywhere; }
 .mind-game th { background: #e8f1ed; }
+.mind-end { margin-bottom: 12px; }
