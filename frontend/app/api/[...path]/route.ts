@@ -14,8 +14,12 @@ async function proxy(request: NextRequest, { params }: { params: Promise<{ path:
   ) || (
     path.length === 2 && (
       (resource === 'auth' && method === 'POST' && ['student', 'google', 'logout'].includes(action)) ||
-      (resource === 'students' && ['PATCH', 'DELETE'].includes(method) && action.includes('@'))
+      (resource === 'students' && ['PATCH', 'DELETE'].includes(method) && action.includes('@')) ||
+      (resource === 'mind-game' && method === 'POST' && ['start', 'answer', 'next'].includes(action))
     )
+  ) || (
+    path.length === 3 && resource === 'mind-game' && action === 'leaderboard' &&
+    method === 'GET' && ['en', 'fr'].includes(path[2])
   );
 
   if (!allowed) return Response.json({ detail: 'Endpoint not found.' }, { status: 404 });

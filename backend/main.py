@@ -13,6 +13,8 @@ from google.oauth2 import id_token
 from pydantic import BaseModel, EmailStr, Field, field_validator
 from sqlalchemy import create_engine, text
 
+from mind_game import initialize_mind_game, mind_game_router
+
 ADMIN = os.environ['ADMIN_EMAIL'].strip().lower()
 GOOGLE_CLIENT_ID = os.environ['GOOGLE_CLIENT_ID'].strip()
 KEY = os.environ['AUTH_SECRET'].encode()
@@ -52,6 +54,7 @@ async def lifespan(app):
                 hash text PRIMARY KEY, email text REFERENCES accounts(email), expires bigint NOT NULL
             )
         """))
+        initialize_mind_game(connection)
         connection.execute(text('DROP TABLE IF EXISTS codes'))
         connection.execute(text("""
             INSERT INTO accounts(email, name, role)
@@ -239,3 +242,6 @@ def remove_student(email: str):
         revoke_student_sessions(connection, email)
         connection.execute(text('DELETE FROM accounts WHERE email = :email'), {'email': email})
     return {'ok': True}
+
+
+app.include_router(mind_game_router(engine, current))

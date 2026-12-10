@@ -53,3 +53,18 @@ header { gap: 12px; }
   .activity-grid { grid-template-columns: 1fr; }
   .activity-card { min-height: 115px; }
 }
+
+.mind-topics, .mind-words, .mind-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+.mind-topics, .mind-table-scroll { margin: 16px 0; }
+.mind-topics button { min-height: 44px; }
+.mind-stats { margin: 12px 0 20px; }
+.mind-stats > *, .mind-words li { background: #e8f1ed; padding: 8px 12px; border-radius: 8px; }
+.mind-words { margin: 12px 0; font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
+.mind-timer { font-variant-numeric: tabular-nums; }
+.mind-game textarea { width: 100%; border: 1px solid #b8cbc6; border-radius: 10px; padding: 13px; resize: vertical; }
+.mind-game form { gap: 8px; }
+.mind-hint { margin: 0; font-size: 14px; color: #445d59; }
+.mind-table-scroll { overflow-x: auto; }
+.mind-game table { width: 100%; text-align: left; border-collapse: collapse; }
+.mind-game th, .mind-game td { padding: 10px; border-bottom: 1px solid #dce5e0; overflow-wrap: anywhere; }
+.mind-game th { background: #e8f1ed; }
