@@ -9,3 +9,13 @@ header { gap: 12px; }
 @media (max-width: 560px) {
   .student { flex-direction: column; align-items: flex-start; }
 }
+
+.language-picker h1 { font-size: clamp(30px, 5vw, 42px); }
+.language-picker p { color: #445d59; }
+.language-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.language-options button { min-height: 64px; font-size: 18px; }
+.language-options button:hover { background: #125b54; }
+.language-options button:focus-visible { outline: 3px solid #142d39; outline-offset: 4px; }
+@media (max-width: 420px) {
+  .language-options { grid-template-columns: 1fr; }
+}

@@ -3,6 +3,9 @@
 import Link from 'next/link';
 import Script from 'next/script';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import StudentSpace, { studentCopy, type StudentLanguage } from './student-space';
+
+const languageKey = 'academy-student-language';
 
 type Account = { email: string; name: string; role: 'admin' | 'student' };
 type Student = { email: string; name: string; active: boolean };
@@ -83,6 +86,13 @@ export default function Academy({ portal }: { portal: Account['role'] }) {
   const isAdminPortal = portal === 'admin';
   const [user, setUser] = useState<Account | null>(null);
   const [loading, setLoading] = useState(true);
+  const [language, setLanguage] = useState<StudentLanguage | null>(null);
+
+  function selectLanguage(next: StudentLanguage | null) {
+    setLanguage(next);
+    if (next) sessionStorage.setItem(languageKey, next);
+    else sessionStorage.removeItem(languageKey);
+  }
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
   const inFlight = useRef(false);
@@ -103,12 +113,16 @@ export default function Academy({ portal }: { portal: Account['role'] }) {
   }, [isAdminPortal, portal, refreshStudents]);
 
   useEffect(() => {
+    if (!isAdminPortal) {
+      const savedLanguage = sessionStorage.getItem(languageKey);
+      if (savedLanguage === 'en' || savedLanguage === 'fr') setLanguage(savedLanguage);
+    }
     refresh().catch((failure: unknown) => {
       if (!(failure instanceof ApiError && failure.status === 401)) {
         setError('Could not load your academy. Please try again.');
       }
     }).finally(() => setLoading(false));
-  }, [refresh]);
+  }, [isAdminPortal, refresh]);
 
   const run = useCallback(async (action: () => Promise<void>) => {
     if (inFlight.current) return;
@@ -141,6 +155,7 @@ export default function Academy({ portal }: { portal: Account['role'] }) {
     event.preventDefault();
     void run(async () => {
       await api('auth/student', 'POST', { email });
+      selectLanguage(null);
       await refresh();
       setEmail('');
     });
@@ -174,19 +189,23 @@ export default function Academy({ portal }: { portal: Account['role'] }) {
   );
 
   return (
-    <main>
+    <main lang={user?.role === 'student' ? language ?? 'en' : 'en'}>
       <header>
         <div className="brand">
           <span className="mark">E</span>
           <div><strong>Emerson</strong><small>LANGUAGE ACADEMY</small></div>
         </div>
-        <nav className="portal-nav" aria-label="Academy portals">
-          {isAdminPortal ? <Link href="/">Student portal</Link> : <a href="/admin">Admin? Sign in here</a>}
+        <nav className="portal-nav" aria-label={user?.role === 'student' && language === 'fr' ? 'Portails de l’académie' : 'Academy portals'}>
+          {isAdminPortal && <Link href="/">Student portal</Link>}
+          {!isAdminPortal && <a href="/admin">
+            {user?.role === 'student' && language === 'fr' ? 'Admin ? Connectez-vous ici' : 'Admin? Sign in here'}
+          </a>}
           {user && <button className="secondary" disabled={busy} onClick={() => run(async () => {
             await api('auth/logout', 'POST');
+            if (user.role === 'student') selectLanguage(null);
             setUser(null);
             setStudents([]);
-          })}>Sign out</button>}
+          })}>{user.role === 'student' && language ? studentCopy[language].signOut : 'Sign out'}</button>}
         </nav>
       </header>
 
@@ -224,51 +243,47 @@ export default function Academy({ portal }: { portal: Account['role'] }) {
             {messages}
           </section>
         </div>
+      ) : user.role === 'student' ? (
+        <>
+          <StudentSpace name={user.name} language={language} onLanguageChange={selectLanguage} />
+          {messages}
+        </>
       ) : (
         <div className="dashboard">
-          <p className="eyebrow">{user.role === 'admin' ? 'ADMINISTRATION' : 'STUDENT PORTAL'}</p>
+          <p className="eyebrow">ADMINISTRATION</p>
           <h1>Welcome, {user.name}.</h1>
           <p>{user.email}</p>
           {messages}
-          {user.role === 'admin' ? (
-            <>
-              <section className="panel">
-                <h2>Add a student</h2>
-                <form onSubmit={addStudent}>
-                  <label>Full name<input required maxLength={100} value={name} onChange={event => setName(event.target.value)} /></label>
-                  <label>Email<input required type="email" value={studentEmail} onChange={event => setStudentEmail(event.target.value)} /></label>
-                  <button disabled={busy}>Create account</button>
-                </form>
-              </section>
-              <section className="panel">
-                <h2>Students ({students.length})</h2>
-                {students.length === 0 ? <p>No students yet.</p> : students.map(student => (
-                  <div className="student" key={student.email}>
-                    <div>
-                      <strong>{student.name}</strong>
-                      <small>{student.email} · {student.active ? 'Active' : 'Disabled'}</small>
-                    </div>
-                    <div className="actions">
-                      <button className="secondary" disabled={busy} onClick={() => run(async () => {
-                        await api('students/' + encodeURIComponent(student.email), 'PATCH', { active: !student.active });
-                        await refreshStudents();
-                        setNotice(student.active ? 'Student account disabled.' : 'Student account reactivated.');
-                      })}>{student.active ? 'Disable' : 'Reactivate'}</button>
-                      <button className="secondary" disabled={busy} onClick={() => removeStudent(student)}>Remove</button>
-                    </div>
-                  </div>
-                ))}
-              </section>
-            </>
-          ) : (
-            <section className="panel">
-              <h2>Your learning space</h2>
-              <p>Lessons and practice activities will appear here when available.</p>
-            </section>
-          )}
+          <section className="panel">
+            <h2>Add a student</h2>
+            <form onSubmit={addStudent}>
+              <label>Full name<input required maxLength={100} value={name} onChange={event => setName(event.target.value)} /></label>
+              <label>Email<input required type="email" value={studentEmail} onChange={event => setStudentEmail(event.target.value)} /></label>
+              <button disabled={busy}>Create account</button>
+            </form>
+          </section>
+          <section className="panel">
+            <h2>Students ({students.length})</h2>
+            {students.length === 0 ? <p>No students yet.</p> : students.map(student => (
+              <div className="student" key={student.email}>
+                <div>
+                  <strong>{student.name}</strong>
+                  <small>{student.email} · {student.active ? 'Active' : 'Disabled'}</small>
+                </div>
+                <div className="actions">
+                  <button className="secondary" disabled={busy} onClick={() => run(async () => {
+                    await api('students/' + encodeURIComponent(student.email), 'PATCH', { active: !student.active });
+                    await refreshStudents();
+                    setNotice(student.active ? 'Student account disabled.' : 'Student account reactivated.');
+                  })}>{student.active ? 'Disable' : 'Reactivate'}</button>
+                  <button className="secondary" disabled={busy} onClick={() => removeStudent(student)}>Remove</button>
+                </div>
+              </div>
+            ))}
+          </section>
         </div>
       )}
-      <footer>Emerson Language Academy · Learn with confidence</footer>
+      <footer>Emerson Language Academy · {user?.role === 'student' && language === 'fr' ? 'Apprenez en toute confiance' : 'Learn with confidence'}</footer>
     </main>
   );
 }
