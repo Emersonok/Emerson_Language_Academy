@@ -25,7 +25,7 @@ The backend keeps the existing PostgreSQL accounts and session schema. On startu
 ## Verify the rollout
 
 1. Check the Render `/health` endpoint and open the production Vercel URL.
-2. Select **Sign in with Google**, choose the configured administrator account, and check that the dashboard loads. Sign out and verify another Google account is denied.
+2. From the student landing page, select **Admin? Sign in here** to open `/admin`. Select **Sign in with Google**, choose the configured administrator account, and check that the dashboard loads. Sign out and verify another Google account is denied.
 3. Add a test student. In a separate browser session, use the registered email to sign in, then verify that disabling the account signs the student out on their next protected request and prevents future sign-ins.
 4. Reactivate the student, sign in again, then remove the test student and verify the session is revoked and the email is no longer registered.
 
