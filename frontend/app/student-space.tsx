@@ -1,9 +1,26 @@
+import { useEffect, useRef, useState } from 'react';
+
+type Activity = {
+  id: string;
+  title: string;
+  description: string;
+  exams?: readonly string[];
+};
+
 const studentCopy = {
   en: {
     name: 'English',
     welcome: (name: string) => `Welcome, ${name}.`,
     title: 'Your English learning space',
-    empty: 'Your English lessons and practice activities will appear here.',
+    back: 'All activities',
+    comingSoon: 'This activity is in development.',
+    examsTitle: 'Exams we’ll cover',
+    activities: [
+      { id: 'mind-game', title: 'Mind Game', description: 'Train your memory by recalling English words and patterns.' },
+      { id: 'proficiency', title: 'Proficiency Tests', description: 'Explore the exams and find the one you want to prepare for.', exams: ['IELTS', 'TOEFL', 'Bright English'] },
+      { id: 'grammar', title: 'Grammar Exercises', description: 'Practise tenses, word order, and sentence structure in English.' },
+      { id: 'tips', title: 'Tips to Improve Your Language Skills', description: 'Build daily habits for listening, speaking, reading, and writing in English.' },
+    ],
     switchLanguage: 'Change language',
     signOut: 'Sign out',
   },
@@ -11,7 +28,15 @@ const studentCopy = {
     name: 'Français',
     welcome: (name: string) => `Bienvenue, ${name} !`,
     title: 'Votre espace d’apprentissage du français',
-    empty: 'Vos leçons et activités de français apparaîtront ici.',
+    back: 'Toutes les activités',
+    comingSoon: 'Cette activité est en cours de préparation.',
+    examsTitle: 'Examens proposés',
+    activities: [
+      { id: 'mind-game', title: 'Jeu de mémoire', description: 'Entraînez votre mémoire en retrouvant des mots français et des suites.' },
+      { id: 'proficiency', title: 'Tests de niveau', description: 'Découvrez les examens et choisissez celui que vous souhaitez préparer.', exams: ['DELF', 'DALF', 'Bright French Test', 'TEF', 'TCF'] },
+      { id: 'grammar', title: 'Exercices de grammaire', description: 'Entraînez-vous à utiliser les temps, les accords et la structure des phrases en français.' },
+      { id: 'tips', title: 'Conseils pour progresser en français', description: 'Prenez de bonnes habitudes pour écouter, parler, lire et écrire en français au quotidien.' },
+    ],
     switchLanguage: 'Changer de langue',
     signOut: 'Se déconnecter',
   },
@@ -19,6 +44,66 @@ const studentCopy = {
 
 export { studentCopy };
 export type StudentLanguage = keyof typeof studentCopy;
+
+function ActivityMenu({ language }: { language: StudentLanguage }) {
+  const copy = studentCopy[language];
+  const [activity, setActivity] = useState<Activity | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const lastButton = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (activity) heading.current?.focus();
+    else lastButton.current?.focus();
+  }, [activity]);
+
+  if (activity) {
+    return (
+      <section className="panel activity-detail" aria-labelledby="activity-title">
+        <button type="button" className="secondary" onClick={() => setActivity(null)}>{copy.back}</button>
+        <h2 id="activity-title" ref={heading} tabIndex={-1}>{activity.title}</h2>
+        <p>{activity.description}</p>
+        {activity.exams && (
+          <>
+            <h3>{copy.examsTitle}</h3>
+            <ul className="exam-list">
+              {activity.exams.map(exam => <li key={exam}>{exam}</li>)}
+            </ul>
+          </>
+        )}
+        <p className="activity-status">{copy.comingSoon}</p>
+      </section>
+    );
+  }
+
+  return (
+    <section className="activity-menu" aria-labelledby="activity-menu-title">
+      <h2 id="activity-menu-title">{copy.title}</h2>
+      <div className="activity-grid">
+        {copy.activities.map(item => (
+          <button
+            key={item.id}
+            type="button"
+            className={`activity-card activity-card--${item.id}`}
+            aria-labelledby={`activity-label-${item.id}`}
+            aria-describedby={`activity-description-${item.id}`}
+            ref={button => {
+              if (button && lastButton.current?.id === button.id) lastButton.current = button;
+            }}
+            id={`activity-button-${item.id}`}
+            onClick={event => {
+              lastButton.current = event.currentTarget;
+              setActivity(item);
+            }}
+          >
+            <span className="activity-card-title" id={`activity-label-${item.id}`}>{item.title}</span>
+            <span className="activity-card-description" id={`activity-description-${item.id}`}>{item.description}</span>
+            <span className="activity-card-arrow" aria-hidden="true">→</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default function StudentSpace({
   name,
@@ -46,13 +131,10 @@ export default function StudentSpace({
   return (
     <div className="dashboard">
       <h1>{copy.welcome(name)}</h1>
-      <section className="panel">
-        <h2>{copy.title}</h2>
-        <p>{copy.empty}</p>
-        <button className="secondary" type="button" onClick={() => onLanguageChange(null)}>
-          {copy.switchLanguage}
-        </button>
-      </section>
+      <button className="secondary language-switch" type="button" onClick={() => onLanguageChange(null)}>
+        {copy.switchLanguage}
+      </button>
+      <ActivityMenu key={language} language={language} />
     </div>
   );
 }
