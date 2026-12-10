@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import MindGame from './mind-game';
 
 type Activity = {
   id: string;
@@ -16,7 +17,7 @@ const studentCopy = {
     comingSoon: 'This activity is in development.',
     examsTitle: 'Exams we’ll cover',
     activities: [
-      { id: 'mind-game', title: 'Mind Game', description: 'Train your memory by recalling English words and patterns.' },
+      { id: 'mind-game', title: 'Mind Game', description: 'Memorize English words, then type them from memory before you run out of lives.' },
       { id: 'proficiency', title: 'Proficiency Tests', description: 'Explore the exams and find the one you want to prepare for.', exams: ['IELTS', 'TOEFL', 'Bright English'] },
       { id: 'grammar', title: 'Grammar Exercises', description: 'Practise tenses, word order, and sentence structure in English.' },
       { id: 'tips', title: 'Tips to Improve Your Language Skills', description: 'Build daily habits for listening, speaking, reading, and writing in English.' },
@@ -32,7 +33,7 @@ const studentCopy = {
     comingSoon: 'Cette activité est en cours de préparation.',
     examsTitle: 'Examens proposés',
     activities: [
-      { id: 'mind-game', title: 'Jeu de mémoire', description: 'Entraînez votre mémoire en retrouvant des mots français et des suites.' },
+      { id: 'mind-game', title: 'Jeu de mémoire', description: 'Mémorisez des mots français, puis écrivez-les de mémoire avant de perdre toutes vos vies.' },
       { id: 'proficiency', title: 'Tests de niveau', description: 'Découvrez les examens et choisissez celui que vous souhaitez préparer.', exams: ['DELF', 'DALF', 'Bright French Test', 'TEF', 'TCF'] },
       { id: 'grammar', title: 'Exercices de grammaire', description: 'Entraînez-vous à utiliser les temps, les accords et la structure des phrases en français.' },
       { id: 'tips', title: 'Conseils pour progresser en français', description: 'Prenez de bonnes habitudes pour écouter, parler, lire et écrire en français au quotidien.' },
@@ -61,7 +62,9 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
       <section className="panel activity-detail" aria-labelledby="activity-title">
         <button type="button" className="secondary" onClick={() => setActivity(null)}>{copy.back}</button>
         <h2 id="activity-title" ref={heading} tabIndex={-1}>{activity.title}</h2>
-        <p>{activity.description}</p>
+        {activity.id === 'mind-game' ? <MindGame language={language} /> : (
+          <p>{activity.description}</p>
+        )}
         {activity.exams && (
           <>
             <h3>{copy.examsTitle}</h3>
@@ -70,7 +73,7 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
             </ul>
           </>
         )}
-        <p className="activity-status">{copy.comingSoon}</p>
+        {activity.id !== 'mind-game' && <p className="activity-status">{copy.comingSoon}</p>}
       </section>
     );
   }
