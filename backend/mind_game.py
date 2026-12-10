@@ -45,8 +45,11 @@ class StartGame(BaseModel):
     category: str = Field(max_length=30)
 
 
-class Attempt(BaseModel):
+class GameReference(BaseModel):
     game_id: UUID
+
+
+class Attempt(GameReference):
     attempt: int = Field(ge=1, le=MAX_LEVEL + INITIAL_LIVES - 1)
 
 
@@ -58,6 +61,10 @@ def deadline(level):
     return time.time_ns() // 1_000_000 + (10 + 2 * (level - 1)) * 1000
 
 
+def answer_deadline(state):
+    return state['deadline'] + (30 + 10 * (state['level'] - 1)) * 1000
+
+
 def level_words(state):
     level = state['level']
     start = level * (level - 1) // 2
@@ -65,7 +72,8 @@ def level_words(state):
 
 
 def visible_round(game_id, state, score):
-    remaining = max(0, state['deadline'] - time.time_ns() // 1_000_000)
+    now = time.time_ns() // 1_000_000
+    remaining = max(0, state['deadline'] - now)
     return {
         'gameId': game_id,
         'attempt': state['attempt'],
@@ -73,6 +81,7 @@ def visible_round(game_id, state, score):
         'lives': state['lives'],
         'score': score,
         'remainingMs': remaining,
+        'answerRemainingMs': max(0, answer_deadline(state) - now),
         'words': level_words(state) if remaining else [],
     }
 
@@ -144,12 +153,14 @@ def mind_game_router(engine, current):
                 raise HTTPException(409, 'This round has ended.')
             if state['result'] is not None:
                 return state['result']
-            if time.time_ns() // 1_000_000 < state['deadline']:
+            now = time.time_ns() // 1_000_000
+            if now < state['deadline']:
                 raise HTTPException(409, 'The memorization timer is still running.')
 
             expected = level_words(state)
             submitted = [spelling(word) for word in body.words if word.strip()]
-            passed = sorted(submitted) == sorted(spelling(word) for word in expected)
+            timed_out = now >= answer_deadline(state)
+            passed = not timed_out and sorted(submitted) == sorted(spelling(word) for word in expected)
             level = state['level']
             score = run['score'] + (level if passed else 0)
             if not passed:
@@ -158,7 +169,7 @@ def mind_game_router(engine, current):
             finished = won or state['lives'] == 0
             result = {
                 'passed': passed, 'won': won, 'finished': finished, 'earned': level if passed else 0,
-                'lives': state['lives'], 'score': score, 'words': expected,
+                'lives': state['lives'], 'score': score, 'words': expected, 'timedOut': timed_out,
             }
             state['result'] = result
             save_run(connection, body.game_id, state, score, finished)
@@ -180,6 +191,22 @@ def mind_game_router(engine, current):
             state['result'] = None
             save_run(connection, run['id'], state, run['score'], False)
         return visible_round(run['id'], state, run['score'])
+
+    @router.post('/end')
+    def end(body: GameReference, account=Depends(student)):
+        with engine.begin() as connection:
+            run = locked_run(connection, account['email'], body.game_id)
+            state = run['state']
+            if run['finished']:
+                return state['result']
+
+            result = {
+                'passed': False, 'won': False, 'finished': True, 'stopped': True,
+                'earned': 0, 'lives': state['lives'], 'score': run['score'], 'words': [],
+            }
+            state['result'] = result
+            save_run(connection, run['id'], state, run['score'], True)
+        return result
 
     @router.get('/leaderboard/{language}')
     def leaderboard(language: Language, account=Depends(student)):

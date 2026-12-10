@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { api } from './api-client';
 import type { StudentLanguage } from './student-space';
 
@@ -23,6 +23,7 @@ type Round = {
   lives: number;
   score: number;
   remainingMs: number;
+  answerRemainingMs: number;
   words: string[];
 };
 type Result = {
@@ -32,10 +33,12 @@ type Result = {
   won: boolean;
   finished: boolean;
   earned: number;
+  stopped?: boolean;
+  timedOut?: boolean;
   words: string[];
 };
 type Score = { name: string; category: Topic; points: number };
-type Game = { topic: Topic; round: Round; deadline: number; result?: Result };
+type Game = { topic: Topic; round: Round; memorizeUntil: number; answerUntil: number; result?: Result };
 
 const messages = {
   en: {
@@ -52,6 +55,11 @@ const messages = {
     score: (points: number) => `Points: ${points}`,
     memorize: 'Memorize these words',
     timer: (seconds: number) => `${seconds} s left`,
+    answerTimer: (seconds: number) => `Time to type: ${seconds} s`,
+    timeout: 'Time ran out. You lost one life and earned no points for this attempt.',
+    endGame: 'End Game',
+    stopped: 'You ended the game. Your score was saved to the leaderboard.',
+    continue: 'See round result',
     recall: 'Type the words you remember',
     hint: 'Separate the words with spaces, commas, or line breaks. Accents and spelling count.',
     submit: 'Check words',
@@ -82,6 +90,11 @@ const messages = {
     score: (points: number) => `Points : ${points}`,
     memorize: 'Mémorisez ces mots',
     timer: (seconds: number) => `Encore ${seconds} s`,
+    answerTimer: (seconds: number) => `Temps pour écrire : ${seconds} s`,
+    timeout: 'Temps écoulé. Vous avez perdu une vie et n’avez gagné aucun point pour cet essai.',
+    endGame: 'Terminer la partie',
+    stopped: 'Vous avez terminé la partie. Votre score a été enregistré dans le classement.',
+    continue: 'Voir le résultat du niveau',
     recall: 'Écrivez les mots dont vous vous souvenez',
     hint: 'Séparez les mots par des espaces, des virgules ou des retours à la ligne. Les accents et l’orthographe comptent.',
     submit: 'Vérifier les mots',
@@ -105,30 +118,31 @@ export default function MindGame({ language }: { language: StudentLanguage }) {
   const topicLabel = (topic: Topic) => topics[topic][language === 'en' ? 0 : 1];
   const [game, setGame] = useState<Game | null>(null);
   const [scores, setScores] = useState<Score[] | null>(null);
-  const [seconds, setSeconds] = useState(0);
+  const [clock, setClock] = useState(0);
   const [answer, setAnswer] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const inFlight = useRef(false);
   const recall = useRef<HTMLTextAreaElement>(null);
 
+  const seconds = game ? Math.max(0, Math.ceil((game.memorizeUntil - clock) / 1000)) : 0;
+  const answerSeconds = game ? Math.max(0, Math.ceil((game.answerUntil - clock) / 1000)) : 0;
   const showingWords = !!game && !game.result && seconds > 0;
-  const recalling = !!game && !game.result && !showingWords;
-  const deadline = game?.deadline;
+  const recalling = !!game && !game.result && !showingWords && answerSeconds > 0;
+  const timedOut = !!game && !game.result && !showingWords && answerSeconds === 0;
+  const ticking = !!game && !game.result && !timedOut;
 
   useEffect(() => {
-    if (!deadline || !showingWords) return;
-    const tick = () => setSeconds(Math.max(0, Math.ceil((deadline - performance.now()) / 1000)));
-    tick();
-    const interval = window.setInterval(tick, 100);
+    if (!ticking) return;
+    const interval = window.setInterval(() => setClock(performance.now()), 100);
     return () => window.clearInterval(interval);
-  }, [deadline, showingWords]);
+  }, [ticking]);
 
   useEffect(() => {
     if (recalling) recall.current?.focus();
   }, [recalling]);
 
-  async function run(action: () => Promise<void>) {
+  const run = useCallback(async (action: () => Promise<void>) => {
     if (inFlight.current) return;
     inFlight.current = true;
     setBusy(true);
@@ -141,27 +155,46 @@ export default function MindGame({ language }: { language: StudentLanguage }) {
       inFlight.current = false;
       setBusy(false);
     }
-  }
+  }, [copy.error]);
 
   function beginRound(topic: Topic, round: Round) {
+    const now = performance.now();
     setAnswer('');
-    setSeconds(Math.ceil(round.remainingMs / 1000));
-    setGame({ topic, round, deadline: performance.now() + round.remainingMs });
+    setClock(now);
+    setGame({
+      topic, round, memorizeUntil: now + round.remainingMs, answerUntil: now + round.answerRemainingMs,
+    });
   }
 
   function start(topic: Topic) {
     void run(async () => beginRound(topic, await api<Round>('mind-game/start', 'POST', { language, category: topic })));
   }
 
+  const submit = useCallback((words: string[]) => {
+    if (!game) return;
+    const { gameId, attempt } = game.round;
+    void run(async () => {
+      const result = await api<Result>('mind-game/answer', 'POST', { game_id: gameId, attempt, words });
+      setGame({ ...game, result });
+    });
+  }, [game, run]);
+
+  useEffect(() => {
+    if (timedOut) submit([]);
+  }, [timedOut, submit]);
+
   function checkWords(event: FormEvent) {
     event.preventDefault();
-    if (!game || !recalling) return;
-    const { gameId, attempt } = game.round;
+    if (!recalling) return;
     const words = answer.trim().split(/[\s,;]+/u).filter(Boolean);
     // At most one extra entry is needed to establish that a submission is incorrect.
-    const submitted = words.slice(0, 11).map(word => word.length > 80 ? '!' : word);
+    submit(words.slice(0, 11).map(word => word.length > 80 ? '!' : word));
+  }
+
+  function endGame() {
+    if (!game) return;
     void run(async () => {
-      const result = await api<Result>('mind-game/answer', 'POST', { game_id: gameId, attempt, words: submitted });
+      const result = await api<Result>('mind-game/end', 'POST', { game_id: game.round.gameId });
       setGame({ ...game, result });
     });
   }
@@ -218,12 +251,16 @@ export default function MindGame({ language }: { language: StudentLanguage }) {
             <span>{copy.lives(game.result?.lives ?? game.round.lives)}</span>
             <span>{copy.score(game.result?.score ?? game.round.score)}</span>
           </div>
+          {!game.result?.finished && (
+            <button type="button" className="secondary mind-end" disabled={busy} onClick={endGame}>{copy.endGame}</button>
+          )}
           {game.result ? (
             <>
               <p role="status">
-                {game.result.passed ? copy.passed(game.result.earned) : copy.missed}
+                {game.result.stopped ? copy.stopped : game.result.passed ? copy.passed(game.result.earned)
+                  : game.result.timedOut ? copy.timeout : copy.missed}
               </p>
-              {!game.result.passed && (
+              {!game.result.passed && !game.result.stopped && (
                 <p><strong>{copy.correctWords}:</strong> {game.result.words.join(', ')}</p>
               )}
               {game.result.finished ? (
@@ -249,8 +286,11 @@ export default function MindGame({ language }: { language: StudentLanguage }) {
               </ul>
               <p className="mind-timer" role="timer">{copy.timer(seconds)}</p>
             </>
+          ) : timedOut ? (
+            <button type="button" disabled={busy} onClick={() => submit([])}>{copy.continue}</button>
           ) : (
             <form onSubmit={checkWords}>
+              <p className="mind-timer" role="timer">{copy.answerTimer(answerSeconds)}</p>
               <label htmlFor="mind-answer">{copy.recall}</label>
               <p className="mind-hint" id="mind-answer-hint">{copy.hint}</p>
               <textarea id="mind-answer" ref={recall} aria-describedby="mind-answer-hint" rows={3}
