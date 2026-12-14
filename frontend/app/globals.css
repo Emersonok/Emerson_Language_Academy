@@ -82,3 +82,8 @@ header { gap: 12px; }
 .grammar-questions summary { width: fit-content; min-height: 44px; padding: 10px 0; cursor: pointer; color: #176b63; font-weight: 700; }
 .grammar-questions details:not([open]) .grammar-hide, .grammar-questions details[open] .grammar-show { display: none; }
 .grammar-answer { width: fit-content; margin: 4px 0; padding: 4px 10px; border-radius: 8px; background: #e8f1ed; font-weight: 700; }
+
+.grammar-passage { margin: 20px 0; padding: 16px; border: 1px solid #dce5e0; border-radius: 12px; }
+.grammar-passage h4 { font-size: 18px; font-weight: 700; }
+.grammar-passage h4::first-letter { text-transform: uppercase; }
+.grammar-passage > p { margin: 12px 0; }
