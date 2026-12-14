@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import MindGame from './mind-game';
+import GrammarExercises from './grammar/exercises';
 
 type Activity = {
   id: string;
@@ -62,9 +63,9 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
       <section className="panel activity-detail" aria-labelledby="activity-title">
         <button type="button" className="secondary" onClick={() => setActivity(null)}>{copy.back}</button>
         <h2 id="activity-title" ref={heading} tabIndex={-1}>{activity.title}</h2>
-        {activity.id === 'mind-game' ? <MindGame language={language} /> : (
-          <p>{activity.description}</p>
-        )}
+        {activity.id === 'mind-game' && <MindGame language={language} />}
+        {activity.id === 'grammar' && <GrammarExercises language={language} />}
+        {(activity.id === 'tips' || activity.id === 'proficiency') && <p>{activity.description}</p>}
         {activity.exams && (
           <>
             <h3>{copy.examsTitle}</h3>
@@ -73,7 +74,7 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
             </ul>
           </>
         )}
-        {activity.id !== 'mind-game' && <p className="activity-status">{copy.comingSoon}</p>}
+        {(activity.id === 'tips' || activity.id === 'proficiency') && <p className="activity-status">{copy.comingSoon}</p>}
       </section>
     );
   }

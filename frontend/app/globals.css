@@ -69,3 +69,21 @@ header { gap: 12px; }
 .mind-game th, .mind-game td { padding: 10px; border-bottom: 1px solid #dce5e0; overflow-wrap: anywhere; }
 .mind-game th { background: #e8f1ed; }
 .mind-end { margin-bottom: 12px; }
+
+.grammar-level-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 12px; }
+.grammar-level-grid button { padding: 16px; text-align: left; }
+.grammar-level-grid strong, .grammar-level-grid span { display: block; }
+.grammar-level-grid strong { font-size: 20px; }
+.grammar-level-grid span { font-size: 14px; font-weight: 500; }
+.grammar-practice { margin-top: 16px; }
+.grammar-questions { list-style: decimal; padding-left: 32px; }
+.grammar-questions li { border-bottom: 1px solid #e4ece8; padding: 10px 0; }
+.grammar-questions li > p { margin: 4px 0; overflow-wrap: anywhere; }
+.grammar-questions summary { width: fit-content; min-height: 44px; padding: 10px 0; cursor: pointer; color: #176b63; font-weight: 700; }
+.grammar-questions details:not([open]) .grammar-hide, .grammar-questions details[open] .grammar-show { display: none; }
+.grammar-answer { width: fit-content; margin: 4px 0; padding: 4px 10px; border-radius: 8px; background: #e8f1ed; font-weight: 700; }
+
+.grammar-passage { margin: 20px 0; padding: 16px; border: 1px solid #dce5e0; border-radius: 12px; }
+.grammar-passage h4 { font-size: 18px; font-weight: 700; }
+.grammar-passage h4::first-letter { text-transform: uppercase; }
+.grammar-passage > p { margin: 12px 0; }
