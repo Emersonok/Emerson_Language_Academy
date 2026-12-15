@@ -40,6 +40,9 @@ header { gap: 12px; }
 .activity-card--proficiency { background: #e8effa; }
 .activity-card--grammar { background: #fbf0df; }
 .activity-card--tips { background: #f4ebf8; }
+.activity-card--vocabulary { background: #e5f1f4; }
+.activity-card--reading { background: #f8e9eb; }
+.activity-card--listening-video { background: #edf1dc; }
 .activity-card:hover { border-color: #176b63; box-shadow: 0 6px 18px #153e4614; }
 .activity-card:focus-visible { outline: 3px solid #176b63; outline-offset: 3px; }
 .activity-card-title { font-size: 20px; line-height: 1.25; }
