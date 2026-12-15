@@ -103,3 +103,9 @@ header { gap: 12px; }
 @media (max-width: 560px) {
   .story-list { grid-template-columns: 1fr; }
 }
+
+.book-source { display: inline-block; color: #176b63; text-decoration: underline; }
+.book-chapter-selector { max-width: 540px; margin: 20px 0; }
+.book-chapter-selector select { width: 100%; border: 1px solid #b8cbc6; border-radius: 8px; padding: 10px; background: white; }
+.book-reader h4 { margin: 22px 0 12px; font-size: 21px; font-weight: 700; }
+.book-reader .story-prose p { white-space: pre-line; }
