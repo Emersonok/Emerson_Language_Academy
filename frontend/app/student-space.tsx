@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import MindGame from './mind-game';
 import GrammarExercises from './grammar/exercises';
+import ReadingLibrary from './reading/library';
 
 type Activity = {
   id: string;
@@ -22,6 +23,9 @@ const studentCopy = {
       { id: 'proficiency', title: 'Proficiency Tests', description: 'Explore the exams and find the one you want to prepare for.', exams: ['IELTS', 'TOEFL', 'Bright English'] },
       { id: 'grammar', title: 'Grammar Exercises', description: 'Practise tenses, word order, and sentence structure in English.' },
       { id: 'tips', title: 'Tips to Improve Your Language Skills', description: 'Build daily habits for listening, speaking, reading, and writing in English.' },
+      { id: 'vocabulary', title: 'Vocabulary & Expressions', description: 'Learn useful words and everyday expressions in context.' },
+      { id: 'reading', title: 'Reading', description: 'Read short stories in English, from romance and comedy to adventure and mystery.' },
+      { id: 'listening-video', title: 'Audio Listening & Video', description: 'Listen to spoken English and watch clips to practise understanding natural speech.' },
     ],
     switchLanguage: 'Change language',
     signOut: 'Sign out',
@@ -38,6 +42,9 @@ const studentCopy = {
       { id: 'proficiency', title: 'Tests de niveau', description: 'Découvrez les examens et choisissez celui que vous souhaitez préparer.', exams: ['DELF', 'DALF', 'Bright French Test', 'TEF', 'TCF'] },
       { id: 'grammar', title: 'Exercices de grammaire', description: 'Entraînez-vous à utiliser les temps, les accords et la structure des phrases en français.' },
       { id: 'tips', title: 'Conseils pour progresser en français', description: 'Prenez de bonnes habitudes pour écouter, parler, lire et écrire en français au quotidien.' },
+      { id: 'vocabulary', title: 'Vocabulaire et expressions', description: 'Apprenez des mots utiles et des expressions du quotidien en contexte.' },
+      { id: 'reading', title: 'Lecture', description: 'Lisez des histoires courtes en français, de la romance à l’aventure en passant par le mystère.' },
+      { id: 'listening-video', title: 'Écoute et vidéo', description: 'Écoutez du français parlé et regardez des vidéos pour mieux comprendre les échanges naturels.' },
     ],
     switchLanguage: 'Changer de langue',
     signOut: 'Se déconnecter',
@@ -59,13 +66,15 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
   }, [activity]);
 
   if (activity) {
+    const hasContent = ['mind-game', 'grammar', 'reading'].includes(activity.id);
     return (
       <section className="panel activity-detail" aria-labelledby="activity-title">
         <button type="button" className="secondary" onClick={() => setActivity(null)}>{copy.back}</button>
         <h2 id="activity-title" ref={heading} tabIndex={-1}>{activity.title}</h2>
         {activity.id === 'mind-game' && <MindGame language={language} />}
         {activity.id === 'grammar' && <GrammarExercises language={language} />}
-        {(activity.id === 'tips' || activity.id === 'proficiency') && <p>{activity.description}</p>}
+        {activity.id === 'reading' && <ReadingLibrary language={language} />}
+        {!hasContent && <p>{activity.description}</p>}
         {activity.exams && (
           <>
             <h3>{copy.examsTitle}</h3>
@@ -74,7 +83,7 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
             </ul>
           </>
         )}
-        {(activity.id === 'tips' || activity.id === 'proficiency') && <p className="activity-status">{copy.comingSoon}</p>}
+        {!hasContent && <p className="activity-status">{copy.comingSoon}</p>}
       </section>
     );
   }
