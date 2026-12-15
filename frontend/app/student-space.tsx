@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import MindGame from './mind-game';
 import GrammarExercises from './grammar/exercises';
 import ReadingLibrary from './reading/library';
+import VocabularyLibrary from './vocabulary/library';
 
 type Activity = {
   id: string;
@@ -66,7 +67,7 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
   }, [activity]);
 
   if (activity) {
-    const hasContent = ['mind-game', 'grammar', 'reading'].includes(activity.id);
+    const hasContent = ['mind-game', 'grammar', 'reading', 'vocabulary'].includes(activity.id);
     return (
       <section className="panel activity-detail" aria-labelledby="activity-title">
         <button type="button" className="secondary" onClick={() => setActivity(null)}>{copy.back}</button>
@@ -74,6 +75,7 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
         {activity.id === 'mind-game' && <MindGame language={language} />}
         {activity.id === 'grammar' && <GrammarExercises language={language} />}
         {activity.id === 'reading' && <ReadingLibrary language={language} />}
+        {activity.id === 'vocabulary' && <VocabularyLibrary language={language} />}
         {!hasContent && <p>{activity.description}</p>}
         {activity.exams && (
           <>
