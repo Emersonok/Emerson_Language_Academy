@@ -4,6 +4,7 @@ import GrammarExercises from './grammar/exercises';
 import ReadingLibrary from './reading/library';
 import VocabularyLibrary from './vocabulary/library';
 import InteractionLibrary from './interaction/library';
+import WritingLibrary from './writing/library';
 
 type Activity = {
   id: string;
@@ -29,6 +30,7 @@ const studentCopy = {
       { id: 'reading', title: 'Reading', description: 'Read short stories in English, from romance and comedy to adventure and mystery.' },
       { id: 'listening-video', title: 'Audio Listening & Video', description: 'Listen to spoken English and watch clips to practise understanding natural speech.' },
       { id: 'interaction', title: 'Interaction', description: 'Practise speaking with conversation questions and interview role-plays.' },
+      { id: 'writing', title: 'Writing', description: 'Choose a level and practise writing messages, stories, and arguments.' },
     ],
     switchLanguage: 'Change language',
     signOut: 'Sign out',
@@ -49,6 +51,7 @@ const studentCopy = {
       { id: 'reading', title: 'Lecture', description: 'Lisez des histoires courtes en français, de la romance à l’aventure en passant par le mystère.' },
       { id: 'listening-video', title: 'Écoute et vidéo', description: 'Écoutez du français parlé et regardez des vidéos pour mieux comprendre les échanges naturels.' },
       { id: 'interaction', title: 'Interaction', description: 'Pratiquez l’expression orale avec des questions de conversation et des simulations d’entretien.' },
+      { id: 'writing', title: 'Expression écrite', description: 'Choisissez un niveau et entraînez-vous à rédiger des messages, des récits et des textes argumentés.' },
     ],
     switchLanguage: 'Changer de langue',
     signOut: 'Se déconnecter',
@@ -70,7 +73,7 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
   }, [activity]);
 
   if (activity) {
-    const hasContent = ['mind-game', 'grammar', 'reading', 'vocabulary', 'interaction'].includes(activity.id);
+    const hasContent = ['mind-game', 'grammar', 'reading', 'vocabulary', 'interaction', 'writing'].includes(activity.id);
     return (
       <section className="panel activity-detail" aria-labelledby="activity-title">
         <button type="button" className="secondary" onClick={() => setActivity(null)}>{copy.back}</button>
@@ -80,6 +83,7 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
         {activity.id === 'reading' && <ReadingLibrary language={language} />}
         {activity.id === 'vocabulary' && <VocabularyLibrary language={language} />}
         {activity.id === 'interaction' && <InteractionLibrary language={language} />}
+        {activity.id === 'writing' && <WritingLibrary language={language} />}
         {!hasContent && <p>{activity.description}</p>}
         {activity.exams && (
           <>

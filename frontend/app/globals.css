@@ -130,3 +130,5 @@ header { gap: 12px; }
 .conversation-questions { list-style: decimal; padding-left: 28px; margin-top: 14px; }
 .conversation-questions li { padding: 10px 0; border-bottom: 1px solid #dce5e0; }
 .conversation-questions li::marker { color: #176b63; font-weight: 700; }
+.activity-card--writing { background: #f3ebdf; }
+.writing-level h3 { margin-top: 16px; }
