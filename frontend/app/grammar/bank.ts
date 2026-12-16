@@ -1,4 +1,4 @@
-export const levels = ['A1', 'A1-A2', 'A1-B1', 'A1-B2', 'A1-C1', 'A1-C2'] as const;
+export const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type Level = typeof levels[number];
 export type Question = { prompt: string; answer: string };
 
