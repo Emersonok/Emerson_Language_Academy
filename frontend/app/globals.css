@@ -110,11 +110,11 @@ header { gap: 12px; }
 .book-reader h4 { margin: 22px 0 12px; font-size: 21px; font-weight: 700; }
 .book-reader .story-prose p { white-space: pre-line; }
 
-.vocab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
-.vocab-grid button { min-height: 72px; padding: 16px; text-align: left; overflow-wrap: anywhere; }
-.vocab-grid strong, .vocab-grid span { display: block; }
-.vocab-grid span { margin-top: 4px; font-size: 14px; font-weight: 500; }
-.vocab-category h3 { margin-top: 16px; }
+.vocab-grid, .conversation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.vocab-grid button, .conversation-grid button { min-height: 72px; padding: 16px; text-align: left; overflow-wrap: anywhere; }
+.vocab-grid strong, .vocab-grid span, .conversation-grid strong, .conversation-grid span { display: block; }
+.vocab-grid span, .conversation-grid span { margin-top: 4px; font-size: 14px; font-weight: 500; }
+.vocab-category h3, .conversation-topic h3 { margin-top: 16px; }
 .vocab-entries { list-style: decimal; padding-left: 28px; }
 .vocab-entries > li { padding: 12px 0 14px; border-bottom: 1px solid #dce5e0; overflow-wrap: anywhere; }
 .vocab-entries > li::marker { color: #176b63; font-weight: 700; }
@@ -123,5 +123,10 @@ header { gap: 12px; }
 .vocab-examples { list-style: disc; padding: 6px 10px 6px 28px; background: #f5f8f6; border-radius: 8px; }
 .vocab-examples li + li { margin-top: 4px; }
 @media (max-width: 620px) {
-  .vocab-grid { grid-template-columns: 1fr; }
+  .vocab-grid, .conversation-grid { grid-template-columns: 1fr; }
 }
+
+.activity-card--interaction { background: #e6eff8; }
+.conversation-questions { list-style: decimal; padding-left: 28px; margin-top: 14px; }
+.conversation-questions li { padding: 10px 0; border-bottom: 1px solid #dce5e0; }
+.conversation-questions li::marker { color: #176b63; font-weight: 700; }
