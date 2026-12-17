@@ -1,10 +1,15 @@
 import { extraWritten } from './written-extra';
 import { forms } from './variants';
+import { moreWritten } from './written-long';
+import { moreListening, type ListeningItem } from './listening-long';
 
 export type Language = 'en' | 'fr';
 export type Section = 'written' | 'listening';
 export const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export const testNumbers = Array.from({ length: 10 }, (_, index) => index + 1);
+export const questionsPerBand = 10;
+export const questionCount = levels.length * questionsPerBand;
+export const bandPass = 7;
 export const seconds = { written: 45, listening: 60 } as const;
 
 export type Row = [prompt: string, correct: string, wrong: string, wrongAgain: string, reason: string];
@@ -13,53 +18,53 @@ export type Question = { prompt: string; audio?: string; choices: string[]; corr
 
 const written: Record<Language, Band[]> = {
   en: [
-    ['Present simple', [
+    ['Basic grammar', [
       ['@ works near the station. Where ___ @ work?', 'does', 'do', 'is', 'Use does before a third-person singular subject and the base form of the verb.'],
       ['Every morning, @ ___ a glass of water.', 'drinks', 'drink', 'drinking', 'Add -s to the verb in the present simple with a third-person singular subject.'],
     ]],
-    ['Finished and ongoing actions', [
+    ['Tenses and determiners', [
       ['@ ___ the first bus yesterday.', 'missed', 'has missed', 'misses', 'Yesterday refers to a finished past time, so use the past simple.'],
       ['Look! @ ___ across the square right now.', 'is walking', 'walked', 'walks', 'Use the present continuous for an action in progress now.'],
     ]],
-    ['Time and conditions', [
+    ['Clauses and time', [
       ['@ has lived here ___ 2020.', 'since', 'for', 'during', 'Use since with the starting point of an ongoing situation.'],
       ['If the shop is open, @ ___ there after work.', 'will go', 'would have gone', 'had gone', 'Use will in the result clause for a possible future condition.'],
     ]],
-    ['Hypothetical situations', [
+    ['Advanced structures', [
       ['If @ had read the notice, the delay ___ as a surprise.', 'would not have come', 'will not come', 'does not come', 'Use would have plus a past participle for an unreal past result.'],
       ['@ wishes the neighbors ___ playing music so late.', 'would stop', 'will stop', 'have stopped', 'Wish plus would can express frustration and a desired change in behavior.'],
     ]],
-    ['Inversion and emphasis', [
+    ['Emphasis and inversion', [
       ['Not until the following morning ___ the mistake.', 'did @ notice', '@ noticed', 'had @ notice', 'A fronted restrictive phrase such as not until triggers subject–auxiliary inversion.'],
       ['Rarely ___ such a detailed explanation.', 'has @ heard', '@ has heard', 'did @ heard', 'After fronted rarely, the auxiliary comes before the subject.'],
     ]],
-    ['Concession and register', [
+    ['Register and implication', [
       ['___, @ argues that the conclusion goes beyond the evidence.', 'Plausible though the theory may seem', 'Though plausible may seem the theory', 'Plausibly as the theory may seemingly', 'Adjective + though + subject + verb is a formal concessive structure.'],
       ['@ described the agreement as “a means to an end.” What does this imply?', 'It serves a further purpose.', 'It is an end in itself.', 'It has formally expired.', 'A means to an end is a way of achieving some other objective.'],
     ]],
   ],
   fr: [
-    ['Présent et articles', [
+    ['Grammaire de base', [
       ['@ ___ dans un café près de la gare.', 'travaille', 'travaillent', 'travailler', 'Avec un sujet singulier à la troisième personne, on dit travaille.'],
       ['@ achète ___ pommes au marché.', 'des', 'du', 'de la', 'Des est l’article indéfini pluriel.'],
     ]],
-    ['Récit au passé', [
+    ['Temps et déterminants', [
       ['Hier, @ ___ le premier bus.', 'a raté', 'va rater', 'rate', 'Le passé composé présente ici une action terminée à un moment précis.'],
       ['Quand @ était enfant, cette rue ___ très calme.', 'était', 'sera', 'est', 'L’imparfait décrit l’état de la rue pendant une période passée.'],
     ]],
-    ['Durée et condition', [
+    ['Subordination et chronologie', [
       ['@ habite ici ___ 2020.', 'depuis', 'pendant', 'il y a', 'Depuis introduit le point de départ d’une situation qui continue.'],
       ['S’il fait beau demain, @ ___ à pied.', 'ira', 'irait', 'serait allé', 'Si + présent peut être suivi du futur simple pour une condition réalisable.'],
     ]],
-    ['Subjonctif et hypothèses', [
+    ['Structures complexes', [
       ['Bien que @ ___ le quartier, la nouvelle signalisation reste déroutante.', 'connaisse', 'connaît', 'connaîtra', 'Bien que introduit une concession et exige le subjonctif.'],
       ['Si la salle avait été libre, @ ___ la réunion plus tôt.', 'aurait commencé', 'commencera', 'commencerait', 'Si + plus-que-parfait appelle ici un résultat au conditionnel passé.'],
     ]],
-    ['Nuance et argumentation', [
+    ['Concession et conditions', [
       ['___ les chiffres soient exacts, @ refuse d’en tirer cette conclusion.', 'Bien que', 'Après que', 'Depuis que', 'Bien que introduit une concession et commande le subjonctif.'],
-      ['@ refuse de signer le document, ___ il comporte une clause ambiguë.', 'd’autant plus qu’', 'quitte à ce qu’', 'encore qu’', 'D’autant plus que renforce une décision en donnant une raison supplémentaire.'],
+      ['@ refuse de signer le document, ___ ce contrat comporte une clause ambiguë.', 'd’autant plus que', 'quitte à ce que', 'encore que', 'D’autant plus que renforce une décision en donnant une raison supplémentaire.'],
     ]],
-    ['Registre et sens implicite', [
+    ['Registre et implicite', [
       ['@ juge cette réforme « pour le moins audacieuse ». Quelle nuance cette formule peut-elle introduire ?', 'Une réserve formulée avec retenue.', 'Une approbation sans réserve.', 'Une mesure exacte du risque.', 'Pour le moins peut atténuer la formulation d’un jugement critique.'],
       ['Selon @, cette promesse relève du « vœu pieux ». Que veut dire cette expression ?', 'Il s’agit d’un souhait peu susceptible de se réaliser.', 'La promesse a déjà été tenue.', 'Une décision officielle est imminente.', 'Un vœu pieux est un souhait qui a peu de chances de se concrétiser.'],
     ]],
@@ -74,7 +79,7 @@ const listeningTopics = {
 export function getQuestions(language: Language, section: Section, test: number): Question[] {
   const [name, place, time, day, meeting, landmark, weather, ride, cost, condition, survey, metric, field, candidates] = forms[test - 1][language];
   const french = language === 'fr';
-  const details = french ? [
+  const details: ListeningItem[] = french ? [
     [`Le départ est à ${time} heures. Arrive dix minutes avant.`, 'À quelle heure est le départ ?', `${time} heures`, 'midi', 'minuit'],
     [`J’ai vérifié : le rendez-vous est ${day}. La date sur l’ancien message est incorrecte.`, 'Quel jour est le rendez-vous ?', day, 'la veille', 'le lendemain'],
     [`Le lieu a changé. Le point de rendez-vous est désormais ici : ${meeting}.`, 'Quel est le nouveau lieu ?', meeting, place, 'la mairie'],
@@ -101,24 +106,34 @@ export function getQuestions(language: Language, section: Section, test: number)
     [`What a triumph of simplification! Apparently we still need to enter our ${field} three separate times.`, 'What is the speaker doing?', 'Using irony to criticize repetition.', 'Praising the designers.', 'Asking for every form to be abolished.'],
     [`The invitation technically remains open to ${candidates}, but its conditions are so restrictive that no one can realistically qualify.`, 'What contrast does the speaker point out?', 'There is a formal invitation with no practical access.', 'The new rules have made access easier.', 'The invitation has been expressly withdrawn.'],
   ];
-  const pairs = [[0, 1], [2, 3], [0, 4], [1, 2], [3, 4], [0, 2], [1, 3], [2, 4], [0, 3], [1, 4]];
-  const writtenTopics = french
-    ? ['Grammaire de base', 'Temps et déterminants', 'Subordination et chronologie', 'Structures complexes', 'Concession et conditions', 'Registre et implicite']
-    : ['Basic grammar', 'Tenses and determiners', 'Clauses and time', 'Advanced structures', 'Emphasis and inversion', 'Register and implication'];
-  return written[language].flatMap(([, core], band) => {
-    const pool = [...core, ...extraWritten[language][band]];
-    return pairs[(test + band - 1) % pairs.length].map((rowIndex, index) => {
-      const row = pool[rowIndex];
-      const [prompt, correct, wrong, other, reason] = row as Row;
-      const position = (test + band + index) % 3;
-      const [transcript, question, answer, distractor, secondDistractor] = details[band * 2 + index];
-      const choices = section === 'written' ? [wrong, other] : [distractor, secondDistractor];
-      choices.splice(position, 0, section === 'written' ? correct : answer);
+  return levels.flatMap((band, bandIndex) => {
+    const [, core] = written[language][bandIndex];
+    const pool = section === 'written'
+      ? [...core, ...extraWritten[language][bandIndex], ...moreWritten[language][bandIndex]]
+          .map(([prompt, answer, wrong, other, reason]) => ({
+            prompt: prompt.replaceAll('@', name), answer: answer.replaceAll('@', name),
+            wrong: wrong.replaceAll('@', name), other: other.replaceAll('@', name), reason,
+          }))
+      : [...details.slice(bandIndex * 2, bandIndex * 2 + 2), ...moreListening[language][bandIndex]]
+          .map(([audio, prompt, answer, wrong, other]) => ({ audio, prompt, answer, wrong, other, reason: answer }));
+
+    return shuffled(pool, test * 101 + bandIndex * 19).slice(0, questionsPerBand).map(({ answer, wrong, other, ...item }, itemIndex) => {
+      const choices = shuffled([answer, wrong, other], test * 613 + bandIndex * 67 + itemIndex * 47);
       return {
-        prompt: section === 'written' ? prompt.replaceAll('@', name) : question,
-        audio: section === 'listening' ? transcript : undefined,
-        choices, correct: position, reason: section === 'written' ? reason : answer, topic: section === 'written' ? writtenTopics[band] : listeningTopics[language][band], band: levels[band],
+        ...item, choices, correct: choices.indexOf(answer), band,
+        topic: section === 'written' ? written[language][bandIndex][0] : listeningTopics[language][bandIndex],
       };
     });
   });
+}
+
+// Each form keeps the same items and choice order when a student retries it.
+function shuffled<T>(values: T[], seed: number): T[] {
+  const result = [...values];
+  for (let index = result.length - 1; index > 0; index--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const other = Math.floor((seed / 2 ** 32) * (index + 1));
+    [result[index], result[other]] = [result[other], result[index]];
+  }
+  return result;
 }

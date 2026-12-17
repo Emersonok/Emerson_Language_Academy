@@ -33,8 +33,8 @@ For local development, use an isolated PostgreSQL database. Install `backend/req
 
 ## Bright practice
 
-Students can open Bright English or Bright French Test from Proficiency Tests after choosing their language. Each language has ten written and ten listening forms, with 12 questions per form. Written questions allow 45 seconds and listening questions allow 60 seconds. An expired question is scored as unanswered.
+Students can open Bright English or Bright French Test from Proficiency Tests after choosing their language. Each language has ten written and ten listening forms, with 60 questions per form. Written questions allow 45 seconds and listening questions allow 60 seconds. An expired question is scored as unanswered. Students can end an attempt at any time. Ending early saves the current selection if time remains and marks the remaining questions unanswered. Early attempts show the same results, full corrections, and PDF download.
 
 Listening uses the browser's English or French speech synthesis. The spoken text appears in the correction after the attempt. The correction PDF is generated in the browser. This feature requires no new environment variables.
 
-The practice estimate uses six CEFR difficulty bands. It reports the highest consecutive band from A1 in which the student answered both questions correctly. Each topic is reported with its correct and total counts. [Bright Language describes its test as 120 randomized multiple-choice questions.](https://brightlanguage.com/fr/) The academy uses shorter original exercises and its own rubric, so results are practice estimates.
+The practice estimate uses six CEFR difficulty bands. It reports the highest consecutive band from A1 in which the student answered at least seven of ten questions correctly. Each topic is reported with its correct and total counts. [Bright Language describes its test as 120 randomized multiple-choice questions.](https://brightlanguage.com/fr/) The academy uses original questions and its own rubric, so results are practice estimates.
