@@ -5,6 +5,7 @@ import ReadingLibrary from './reading/library';
 import VocabularyLibrary from './vocabulary/library';
 import InteractionLibrary from './interaction/library';
 import WritingLibrary from './writing/library';
+import BrightPractice from './bright/practice';
 import GrammarTips from './tips/library';
 
 type Activity = {
@@ -65,6 +66,7 @@ export type StudentLanguage = keyof typeof studentCopy;
 function ActivityMenu({ language }: { language: StudentLanguage }) {
   const copy = studentCopy[language];
   const [activity, setActivity] = useState<Activity | null>(null);
+  const [bright, setBright] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const lastButton = useRef<HTMLButtonElement | null>(null);
 
@@ -74,10 +76,10 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
   }, [activity]);
 
   if (activity) {
-    const hasContent = ['mind-game', 'grammar', 'reading', 'vocabulary', 'interaction', 'writing', 'tips'].includes(activity.id);
+    const hasContent = ['mind-game', 'grammar', 'reading', 'vocabulary', 'interaction', 'writing', 'tips', 'proficiency'].includes(activity.id);
     return (
       <section className="panel activity-detail" aria-labelledby="activity-title">
-        <button type="button" className="secondary" onClick={() => setActivity(null)}>{copy.back}</button>
+        <button type="button" className="secondary" onClick={() => { setActivity(null); setBright(false); }}>{copy.back}</button>
         <h2 id="activity-title" ref={heading} tabIndex={-1}>{activity.title}</h2>
         {activity.id === 'mind-game' && <MindGame language={language} />}
         {activity.id === 'grammar' && <GrammarExercises language={language} />}
@@ -87,11 +89,12 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
         {activity.id === 'writing' && <WritingLibrary language={language} />}
         {activity.id === 'tips' && <GrammarTips language={language} />}
         {!hasContent && <p>{activity.description}</p>}
-        {activity.exams && (
+        {activity.id === 'proficiency' && bright && <BrightPractice language={language} />}
+        {activity.exams && !bright && (
           <>
             <h3>{copy.examsTitle}</h3>
             <ul className="exam-list">
-              {activity.exams.map(exam => <li key={exam}>{exam}</li>)}
+              {activity.exams.map(exam => <li key={exam}>{exam.startsWith('Bright') ? <button onClick={() => setBright(true)}>{exam}</button> : <>{exam} · {copy.comingSoon}</>}</li>)}
             </ul>
           </>
         )}

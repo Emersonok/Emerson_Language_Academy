@@ -141,3 +141,16 @@ header { gap: 12px; }
 .grammar-guide-correction dt { font-weight: 700; }
 .grammar-guide-correction dd { margin: 4px 0 12px; }
 .grammar-guide-correction dd:last-child { margin-bottom: 0; }
+
+.bright-practice { display: grid; gap: 12px; }
+.bright-practice button { justify-self: start; }
+.bright-settings { display: flex; flex-wrap: wrap; gap: 12px; }
+.bright-settings > div { display: grid; gap: 4px; }
+.bright-settings select { background: white; border: 1px solid #94a3b8; border-radius: 8px; padding: 8px; max-width: 100%; }
+.bright-practice fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.bright-practice legend { font-weight: 700; margin-bottom: 8px; }
+.bright-choice { display: flex; align-items: center; gap: 8px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 8px; cursor: pointer; }
+.bright-choice input { width: auto; margin: 0; }
+.bright-practice [role="timer"] { margin-inline-start: 1rem; font-variant-numeric: tabular-nums; }
+.bright-practice ul { list-style: disc; padding-inline-start: 24px; }
+.bright-correction { border-top: 1px solid #cbd5e1; padding: 12px 0; }
