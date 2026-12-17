@@ -5,6 +5,7 @@ import ReadingLibrary from './reading/library';
 import VocabularyLibrary from './vocabulary/library';
 import InteractionLibrary from './interaction/library';
 import WritingLibrary from './writing/library';
+import GrammarTips from './tips/library';
 
 type Activity = {
   id: string;
@@ -25,7 +26,7 @@ const studentCopy = {
       { id: 'mind-game', title: 'Mind Game', description: 'Memorize English words, then type them from memory before you run out of lives.' },
       { id: 'proficiency', title: 'Proficiency Tests', description: 'Explore the exams and find the one you want to prepare for.', exams: ['IELTS', 'TOEFL', 'Bright English'] },
       { id: 'grammar', title: 'Grammar Exercises', description: 'Practise tenses, word order, and sentence structure in English.' },
-      { id: 'tips', title: 'Tips to Improve Your Language Skills', description: 'Build daily habits for listening, speaking, reading, and writing in English.' },
+      { id: 'tips', title: 'Grammar Tips', description: 'Look up English grammar rules with explanations, examples, and common corrections.' },
       { id: 'vocabulary', title: 'Vocabulary & Expressions', description: 'Learn useful words and everyday expressions in context.' },
       { id: 'reading', title: 'Reading', description: 'Read short stories in English, from romance and comedy to adventure and mystery.' },
       { id: 'listening-video', title: 'Audio Listening & Video', description: 'Listen to spoken English and watch clips to practise understanding natural speech.' },
@@ -46,7 +47,7 @@ const studentCopy = {
       { id: 'mind-game', title: 'Jeu de mémoire', description: 'Mémorisez des mots français, puis écrivez-les de mémoire avant de perdre toutes vos vies.' },
       { id: 'proficiency', title: 'Tests de niveau', description: 'Découvrez les examens et choisissez celui que vous souhaitez préparer.', exams: ['DELF', 'DALF', 'Bright French Test', 'TEF', 'TCF'] },
       { id: 'grammar', title: 'Exercices de grammaire', description: 'Entraînez-vous à utiliser les temps, les accords et la structure des phrases en français.' },
-      { id: 'tips', title: 'Conseils pour progresser en français', description: 'Prenez de bonnes habitudes pour écouter, parler, lire et écrire en français au quotidien.' },
+      { id: 'tips', title: 'Conseils de grammaire', description: 'Consultez les règles de grammaire française, leurs exemples et les erreurs fréquentes à corriger.' },
       { id: 'vocabulary', title: 'Vocabulaire et expressions', description: 'Apprenez des mots utiles et des expressions du quotidien en contexte.' },
       { id: 'reading', title: 'Lecture', description: 'Lisez des histoires courtes en français, de la romance à l’aventure en passant par le mystère.' },
       { id: 'listening-video', title: 'Écoute et vidéo', description: 'Écoutez du français parlé et regardez des vidéos pour mieux comprendre les échanges naturels.' },
@@ -73,7 +74,7 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
   }, [activity]);
 
   if (activity) {
-    const hasContent = ['mind-game', 'grammar', 'reading', 'vocabulary', 'interaction', 'writing'].includes(activity.id);
+    const hasContent = ['mind-game', 'grammar', 'reading', 'vocabulary', 'interaction', 'writing', 'tips'].includes(activity.id);
     return (
       <section className="panel activity-detail" aria-labelledby="activity-title">
         <button type="button" className="secondary" onClick={() => setActivity(null)}>{copy.back}</button>
@@ -84,6 +85,7 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
         {activity.id === 'vocabulary' && <VocabularyLibrary language={language} />}
         {activity.id === 'interaction' && <InteractionLibrary language={language} />}
         {activity.id === 'writing' && <WritingLibrary language={language} />}
+        {activity.id === 'tips' && <GrammarTips language={language} />}
         {!hasContent && <p>{activity.description}</p>}
         {activity.exams && (
           <>
