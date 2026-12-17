@@ -1,27 +1,29 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { getQuestions, levels, seconds, testNumbers, type Language, type Section } from './bank';
+import { bandPass, getQuestions, levels, questionCount, questionsPerBand, seconds, testNumbers, type Language, type Section } from './bank';
 
 const copy = {
   en: {
     written: 'Written comprehension', listening: 'Listening comprehension', test: 'Test',
-    intro: 'Choose one of 10 practice tests in either section. Each test includes 12 timed multiple-choice questions.',
+    intro: `Choose one of 10 practice tests in either section. Each test includes ${questionCount} timed multiple-choice questions.`,
     timing: (time: number) => `${time} seconds per question`, start: 'Start test', back: 'Choose another test',
+    end: 'End test', early: 'Test ended early. Unanswered questions count toward the total.',
     next: 'Submit answer', play: 'Play audio', audioError: 'Audio is unavailable. Check that your browser has an English speech voice installed.',
     question: 'Question', result: 'Practice results', estimate: 'Estimated CEFR level', below: 'Below A1 threshold',
-    rule: 'The estimate uses consecutive CEFR bands with both questions correct in each band. This practice estimate uses academy questions and scoring.',
+    rule: `The academy’s practice estimate requires ${bandPass} correct answers out of ${questionsPerBand} in each consecutive CEFR band, starting at A1.`,
     strengths: 'Topics you did well in', improve: 'Topics to improve', none: 'None for this attempt.',
     corrections: 'Test corrections', download: 'Download corrections as PDF', pdfError: 'The PDF could not be downloaded. Please try again.',
     your: 'Your answer', correct: 'Correct answer', skipped: 'Unanswered', transcript: 'Transcript',
   },
   fr: {
     written: 'Compréhension écrite', listening: 'Compréhension orale', test: 'Test',
-    intro: 'Choisissez l’un des 10 tests d’entraînement de chaque section. Chaque test comporte 12 questions chronométrées à choix multiple.',
+    intro: `Choisissez l’un des 10 tests d’entraînement de chaque section. Chaque test comporte ${questionCount} questions chronométrées à choix multiple.`,
     timing: (time: number) => `${time} secondes par question`, start: 'Commencer le test', back: 'Choisir un autre test',
+    end: 'Terminer le test', early: 'Test terminé en avance. Les questions sans réponse comptent dans le total.',
     next: 'Valider la réponse', play: 'Écouter l’extrait', audioError: 'Audio indisponible. Vérifiez qu’une voix française est installée dans votre navigateur.',
     question: 'Question', result: 'Résultats de l’entraînement', estimate: 'Niveau CECRL estimé', below: 'Sous le seuil A1',
-    rule: 'Le niveau estimé correspond aux niveaux consécutifs où les deux réponses sont correctes. Les questions et le barème sont propres à cet entraînement.',
+    rule: `Le niveau estimé par l’académie exige ${bandPass} bonnes réponses sur ${questionsPerBand} à chaque niveau consécutif du CECRL, à partir de A1.`,
     strengths: 'Points forts', improve: 'Points à améliorer', none: 'Aucun pour cet essai.',
     corrections: 'Correction du test', download: 'Télécharger la correction en PDF', pdfError: 'Le PDF n’a pas pu être téléchargé. Veuillez réessayer.',
     your: 'Votre réponse', correct: 'Bonne réponse', skipped: 'Sans réponse', transcript: 'Transcription',
@@ -33,6 +35,7 @@ export default function BrightPractice({ language }: { language: Language }) {
   const [section, setSection] = useState<Section>('written');
   const [test, setTest] = useState(1);
   const [answers, setAnswers] = useState<(number | null)[] | null>(null);
+  const [endedEarly, setEndedEarly] = useState(false);
   const [deadline, setDeadline] = useState(0);
   const [remaining, setRemaining] = useState(seconds.written as number);
   const [choice, setChoice] = useState<number | null>(null);
@@ -63,6 +66,7 @@ export default function BrightPractice({ language }: { language: Language }) {
   useEffect(() => () => { window.speechSynthesis?.cancel(); }, [index, active]);
 
   function start() {
+    setEndedEarly(false);
     setChoice(null);
     setAudioError(false);
     setPdfStatus('idle');
@@ -79,6 +83,16 @@ export default function BrightPractice({ language }: { language: Language }) {
     setAudioError(false);
     setDeadline(Date.now() + seconds[section] * 1000);
     setRemaining(seconds[section]);
+  }
+
+  function endTest() {
+    const current = Date.now() < deadline ? choice : null;
+    setEndedEarly(true);
+    setAnswers(previous => {
+      if (previous === null || previous.length >= questions.length) return previous;
+      const recorded = previous.length === index ? [...previous, current] : previous;
+      return [...recorded, ...Array<number | null>(questions.length - recorded.length).fill(null)];
+    });
   }
 
   function playAudio() {
@@ -129,7 +143,7 @@ export default function BrightPractice({ language }: { language: Language }) {
 
   if (active) return (
     <div className="bright-practice">
-      <button className="secondary" onClick={() => setAnswers(null)}>{t.back}</button>
+      <button className="secondary" onClick={endTest}>{t.end}</button>
       <h3>{t[section]} · {t.test} {test}</h3>
       <p>{t.question} {index + 1} / {questions.length} <strong role="timer">{remaining} s</strong></p>
       {section === 'listening' && <button className="secondary" onClick={playAudio}>{t.play}</button>}
@@ -151,17 +165,20 @@ export default function BrightPractice({ language }: { language: Language }) {
     const items = questions.map((item, position) => ({ item, position })).filter(({ item }) => item.band === band);
     return { band, name: items[0].item.topic, total: items.length, right: items.filter(({ item, position }) => answers[position] === item.correct).length };
   });
-  const firstMiss = topics.findIndex(topic => topic.right < topic.total);
+  const firstMiss = topics.findIndex(topic => topic.right < bandPass);
   const band = firstMiss === 0 ? t.below : levels[(firstMiss < 0 ? levels.length : firstMiss) - 1];
   const score = topics.reduce((sum, topic) => sum + topic.right, 0);
   const topicLine = (topic: typeof topics[number]) => `${topic.name} (${topic.right}/${topic.total})`;
-  const strengths = topics.filter(topic => topic.right === topic.total).map(topicLine);
-  const improve = topics.filter(topic => topic.right < topic.total).map(topicLine);
-  const correction = questions.map((item, position) => ({
-    prompt: `${position + 1}. ${item.prompt}`, audio: item.audio,
-    given: answers[position] === null ? t.skipped : item.choices[answers[position]!],
-    expected: item.choices[item.correct], reason: section === 'written' ? item.reason : undefined,
-  }));
+  const strengths = topics.filter(topic => topic.right >= bandPass).map(topicLine);
+  const improve = topics.filter(topic => topic.right < bandPass).map(topicLine);
+  const correction = questions.map((item, position) => {
+    const answer = answers[position];
+    return {
+      prompt: `${position + 1}. ${item.prompt}`, audio: item.audio,
+      given: answer === null ? t.skipped : item.choices[answer],
+      expected: item.choices[item.correct], reason: section === 'written' ? item.reason : undefined,
+    };
+  });
 
   async function download() {
     setPdfStatus('loading');
@@ -179,6 +196,7 @@ export default function BrightPractice({ language }: { language: Language }) {
       }
       write(`Bright · ${t[section]} · ${t.test} ${test}`, true);
       write(`${t.result} · ${score}/${questions.length} · ${t.estimate} — ${band}`, true);
+      if (endedEarly) write(t.early);
       write(t.rule);
       write(t.strengths, true);
       (strengths.length ? strengths : [t.none]).forEach(line => write(line));
@@ -204,6 +222,7 @@ export default function BrightPractice({ language }: { language: Language }) {
       <button className="secondary" onClick={() => setAnswers(null)}>{t.back}</button>
       <h3>{t.result} · {t[section]} · {t.test} {test}</h3>
       <p><strong>{score}/{questions.length} · {t.estimate} — {band}</strong></p>
+      {endedEarly && <p>{t.early}</p>}
       <p>{t.rule}</p>
       <h3>{t.strengths}</h3><ul>{(strengths.length ? strengths : [t.none]).map(line => <li key={line}>{line}</li>)}</ul>
       <h3>{t.improve}</h3><ul>{(improve.length ? improve : [t.none]).map(line => <li key={line}>{line}</li>)}</ul>
