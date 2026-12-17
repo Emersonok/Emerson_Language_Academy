@@ -132,3 +132,12 @@ header { gap: 12px; }
 .conversation-questions li::marker { color: #176b63; font-weight: 700; }
 .activity-card--writing { background: #f3ebdf; }
 .writing-level h3 { margin-top: 16px; }
+
+.grammar-guide h3 { margin-top: 16px; }
+.grammar-guide-rule { padding: 16px 0; border-bottom: 1px solid #dce5e0; }
+.grammar-guide-rule h4 { font-size: 18px; font-weight: 700; }
+.grammar-guide-rule p { margin: 6px 0 10px; }
+.grammar-guide-correction { margin-top: 18px; padding: 14px 16px; border: 1px solid #dce5e0; border-radius: 10px; }
+.grammar-guide-correction dt { font-weight: 700; }
+.grammar-guide-correction dd { margin: 4px 0 12px; }
+.grammar-guide-correction dd:last-child { margin-bottom: 0; }
