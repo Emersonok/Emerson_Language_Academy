@@ -30,3 +30,11 @@ The backend keeps the existing PostgreSQL accounts and session schema. On startu
 4. Reactivate the student, sign in again, then remove the test student and verify the session is revoked and the email is no longer registered.
 
 For local development, use an isolated PostgreSQL database. Install `backend/requirements.txt`, supply the Render variables locally, and run `uvicorn main:app --app-dir backend --port 8000`. In `frontend`, run `npm install` and `npm run dev` with the Vercel variables and a `BACKEND_URL` pointing to the local backend. Run `npm run build` for the production build.
+
+## Bright practice
+
+Students can open Bright English or Bright French Test from Proficiency Tests after choosing their language. Each language has ten written and ten listening forms, with 12 questions per form. Written questions allow 45 seconds and listening questions allow 60 seconds. An expired question is scored as unanswered.
+
+Listening uses the browser's English or French speech synthesis. The spoken text appears in the correction after the attempt. The correction PDF is generated in the browser. This feature requires no new environment variables.
+
+The practice estimate uses six CEFR difficulty bands. It reports the highest consecutive band from A1 in which the student answered both questions correctly. Each topic is reported with its correct and total counts. [Bright Language describes its test as 120 randomized multiple-choice questions.](https://brightlanguage.com/fr/) The academy uses shorter original exercises and its own rubric, so results are practice estimates.
