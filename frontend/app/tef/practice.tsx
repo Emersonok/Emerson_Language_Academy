@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import SpeakingFlyer from './speaking-flyer';
 import TefResults from './results';
 import { oralInformation, oralConviction, writtenStories, writtenOpinions } from './expression';
 import { getTefQuestions, limits, tefTestCount, type Comprehension } from './questions';
@@ -86,7 +87,7 @@ function ExpressionPractice({ section, back }: { section: Expression; back: () =
           <button key={value} aria-pressed={part === value} className={part === value ? '' : 'secondary'} onClick={() => { setPart(value); setSelected(null); }}>Section {value}</button>
         ))}
       </div>
-      <p>{guide}</p>
+      {(!oral || selected === null) && <p>{guide}</p>}
       {selected === null ? (
         <ol className="tef-topics">
           {titles.map((title, index) => <li key={title}><button className="secondary" onClick={() => setSelected(index)}>{index + 1}. {title}</button></li>)}
@@ -96,11 +97,7 @@ function ExpressionPractice({ section, back }: { section: Expression; back: () =
           <button className="secondary" onClick={() => setSelected(null)}>Tous les sujets</button>
           <h4>Sujet {selected + 1} · {titles[selected]}</h4>
           {selectedOral ? (
-            <>
-              <blockquote>{selectedOral[1]}</blockquote>
-              <p>{part === 'A' ? `Demandez des renseignements sur les points suivants : ${selectedOral[2]}.` : selectedOral[2]}</p>
-              <p>Entraînez-vous à voix haute, seul ou avec un partenaire.</p>
-            </>
+            <SpeakingFlyer part={part} index={selected} prompt={selectedOral} />
           ) : (
             <>
               {part === 'A' && <blockquote>{writtenStories[selected][1]}</blockquote>}
