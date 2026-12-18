@@ -154,3 +154,30 @@ header { gap: 12px; }
 .bright-practice [role="timer"] { margin-inline-start: 1rem; font-variant-numeric: tabular-nums; }
 .bright-practice ul { list-style: disc; padding-inline-start: 24px; }
 .bright-correction { border-top: 1px solid #cbd5e1; padding: 12px 0; }
+
+button.end-test { background: #b4232c; color: white; }
+button.end-test:hover { background: #8e1a22; }
+button.end-test:focus-visible { outline: 3px solid #8e1a22; outline-offset: 3px; }
+.exam-back { margin-top: 16px; }
+.exam-list li { margin-bottom: 6px; }
+.tef { display: grid; min-width: 0; gap: 12px; }
+.tef h4 { font-size: 1.12rem; font-weight: 700; }
+.tef p { margin: 0; }
+.tef button { justify-self: start; }
+.tef-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tef-grid section { display: grid; align-content: start; gap: 10px; padding: 16px; background: #f2f5f3; border-radius: 12px; }
+.tef-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tef-actions [role="timer"] { min-width: 5ch; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.tef-topics { display: grid; gap: 8px; list-style: none; }
+.tef-topics button { width: 100%; text-align: start; }
+.tef textarea { width: 100%; border: 1px solid #94a3b8; border-radius: 8px; padding: 10px; resize: vertical; }
+.tef blockquote { background: #f2f5f3; border-inline-start: 4px solid #176b63; padding: 12px 16px; line-height: 1.6; }
+.tef fieldset { min-width: 0; }
+.tef legend { font-weight: 700; margin-block-end: 8px; }
+.tef-choice { display: flex; gap: 8px; align-items: center; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; margin-block-end: 8px; cursor: pointer; }
+.tef-choice input { width: auto; margin: 0; }
+.tef-correction { border-top: 1px solid #cbd5e1; padding-block: 8px; }
+.tef-correction summary { cursor: pointer; font-weight: 700; margin-bottom: 4px; }
+@media (max-width: 600px) { .tef-grid { grid-template-columns: minmax(0, 1fr); } }
+.tef ul { list-style: disc; padding-inline-start: 24px; }
+.tef-source { color: #176b63; text-decoration: underline; }
