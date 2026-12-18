@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import TefResults from './results';
 import { oralInformation, oralConviction, writtenStories, writtenOpinions } from './expression';
-import { getTefQuestions, limits, listeningTestCount, type Comprehension } from './questions';
+import { getTefQuestions, limits, tefTestCount, type Comprehension } from './questions';
 
 const comprehensionNames = { listening: 'Compréhension orale', reading: 'Compréhension écrite' };
 const expressionNames = { speaking: 'Expression orale', writing: 'Expression écrite' };
@@ -36,19 +37,23 @@ export default function TefPractice() {
           <p>Section A : poursuivre un article. Section B : défendre un point de vue. 20 sujets par section.</p>
           <button onClick={() => setScreen({ type: 'expression', section: 'writing' })}>Pratiquer l’expression écrite</button>
         </section>
-        <section>
-          <h4>{comprehensionNames.listening}</h4>
+        <section aria-labelledby="tef-listening-title">
+          <h4 id="tef-listening-title">{comprehensionNames.listening}</h4>
           <p>40 questions en 40 minutes par test. Vous pouvez réécouter les extraits.</p>
           <div className="tef-actions">
-            {Array.from({ length: listeningTestCount }, (_, version) => (
+            {Array.from({ length: tefTestCount }, (_, version) => (
               <button key={version} onClick={() => setScreen({ type: 'quiz', section: 'listening', version })}>Test {version + 1}</button>
             ))}
           </div>
         </section>
-        <section>
-          <h4>{comprehensionNames.reading}</h4>
-          <p>40 questions en 60 minutes.</p>
-          <button onClick={() => setScreen({ type: 'quiz', section: 'reading', version: 0 })}>Ouvrir le test de lecture</button>
+        <section aria-labelledby="tef-reading-title">
+          <h4 id="tef-reading-title">{comprehensionNames.reading}</h4>
+          <p>40 questions en 60 minutes par test.</p>
+          <div className="tef-actions">
+            {Array.from({ length: tefTestCount }, (_, version) => (
+              <button key={version} onClick={() => setScreen({ type: 'quiz', section: 'reading', version })}>Test {version + 1}</button>
+            ))}
+          </div>
         </section>
       </div>
     </div>
@@ -187,29 +192,10 @@ function ComprehensionTest({ section, version, back }: { section: Comprehension;
     </div>
   );
 
-  if (finish !== null) {
-    const correct = questions.filter((item, position) => item.correct === answers[position]).length;
-    const answered = Object.keys(answers).length;
-    return (
-      <div lang="fr" className="tef">
-        <button className="secondary" onClick={back}>Épreuves du TEF Canada</button>
-        <h3>Résultats · {heading}</h3>
-        {finish === 'expired' && <p role="status">Temps écoulé.</p>}
-        <p><strong>{correct} / {questions.length}</strong> bonnes réponses · {answered - correct} erreurs · {questions.length - answered} sans réponse.</p>
-        <h4>Correction</h4>
-        {questions.map((item, position) => (
-          <article className="tef-correction" key={position}>
-            {(position === 0 || item.group !== questions[position - 1].group) && (
-              <details><summary>{listening ? 'Transcription' : 'Document'} {item.group + 1}</summary><p>{item.source}</p></details>
-            )}
-            <p><strong>{position + 1}. {item.prompt}</strong></p>
-            <p>Votre réponse : {item.choices[answers[position]] ?? 'Sans réponse'}</p>
-            <p>Bonne réponse : {item.choices[item.correct]}</p>
-          </article>
-        ))}
-      </div>
-    );
-  }
+  if (finish !== null) return (
+    <TefResults answers={answers} back={back} expired={finish === 'expired'} heading={heading}
+      questions={questions} section={section} version={version} />
+  );
 
   return (
     <div lang="fr" className="tef">

@@ -179,3 +179,5 @@ button.end-test:focus-visible { outline: 3px solid #8e1a22; outline-offset: 3px;
 .tef-correction { border-top: 1px solid #cbd5e1; padding-block: 8px; }
 .tef-correction summary { cursor: pointer; font-weight: 700; margin-bottom: 4px; }
 @media (max-width: 600px) { .tef-grid { grid-template-columns: minmax(0, 1fr); } }
+.tef ul { list-style: disc; padding-inline-start: 24px; }
+.tef-source { color: #176b63; text-decoration: underline; }
