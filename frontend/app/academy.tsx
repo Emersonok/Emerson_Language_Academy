@@ -67,12 +67,17 @@ export default function Academy({ portal }: { portal: Account['role'] }) {
   const isAdminPortal = portal === 'admin';
   const [user, setUser] = useState<Account | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [language, setLanguage] = useState<StudentLanguage | null>(null);
 
   function selectLanguage(next: StudentLanguage | null) {
     setLanguage(next);
-    if (next) sessionStorage.setItem(languageKey, next);
-    else sessionStorage.removeItem(languageKey);
+    try {
+      if (next) sessionStorage.setItem(languageKey, next);
+      else sessionStorage.removeItem(languageKey);
+    } catch {
+      // Keep the active selection when browser storage is unavailable.
+    }
   }
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
@@ -93,17 +98,36 @@ export default function Academy({ portal }: { portal: Account['role'] }) {
     if (account.role === portal && isAdminPortal) await refreshStudents();
   }, [isAdminPortal, portal, refreshStudents]);
 
+  const loadSession = useCallback(async () => {
+    setLoading(true);
+    setLoadFailed(false);
+    try {
+      try {
+        await refresh();
+      } catch (failure) {
+        const retryable = failure instanceof TypeError ||
+          (failure instanceof ApiError && [502, 503, 504].includes(failure.status));
+        if (!retryable) throw failure;
+        await refresh();
+      }
+    } catch (failure) {
+      if (!(failure instanceof ApiError && failure.status === 401)) setLoadFailed(true);
+    } finally {
+      setLoading(false);
+    }
+  }, [refresh]);
+
   useEffect(() => {
     if (!isAdminPortal) {
-      const savedLanguage = sessionStorage.getItem(languageKey);
-      if (savedLanguage === 'en' || savedLanguage === 'fr') setLanguage(savedLanguage);
-    }
-    refresh().catch((failure: unknown) => {
-      if (!(failure instanceof ApiError && failure.status === 401)) {
-        setError('Could not load your academy. Please try again.');
+      try {
+        const savedLanguage = sessionStorage.getItem(languageKey);
+        if (savedLanguage === 'en' || savedLanguage === 'fr') setLanguage(savedLanguage);
+      } catch {
+        // Session loading also works without browser storage.
       }
-    }).finally(() => setLoading(false));
-  }, [isAdminPortal, refresh]);
+    }
+    void loadSession();
+  }, [isAdminPortal, loadSession]);
 
   const run = useCallback(async (action: () => Promise<void>) => {
     if (inFlight.current) return;
@@ -190,7 +214,12 @@ export default function Academy({ portal }: { portal: Account['role'] }) {
         </nav>
       </header>
 
-      {loading ? <section className="panel" role="status">Loading your academy…</section> : !user ? (
+      {loading ? <section className="panel" role="status">Connecting to the academy… The first connection may take a moment.</section> : loadFailed ? (
+        <section className="panel">
+          <p role="alert">Could not connect to the academy. Please try again.</p>
+          <button type="button" onClick={() => void loadSession()}>Try again</button>
+        </section>
+      ) : !user ? (
         <div className="login">
           <section className="intro">
             <p className="eyebrow">ENGLISH · FRANÇAIS</p>
