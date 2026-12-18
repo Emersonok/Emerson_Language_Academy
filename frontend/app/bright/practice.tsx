@@ -143,7 +143,7 @@ export default function BrightPractice({ language }: { language: Language }) {
 
   if (active) return (
     <div className="bright-practice">
-      <button className="secondary" onClick={endTest}>{t.end}</button>
+      <button className="end-test" onClick={endTest}>{t.end}</button>
       <h3>{t[section]} · {t.test} {test}</h3>
       <p>{t.question} {index + 1} / {questions.length} <strong role="timer">{remaining} s</strong></p>
       {section === 'listening' && <button className="secondary" onClick={playAudio}>{t.play}</button>}

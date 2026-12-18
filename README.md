@@ -38,3 +38,11 @@ Students can open Bright English or Bright French Test from Proficiency Tests af
 Listening uses the browser's English or French speech synthesis. The spoken text appears in the correction after the attempt. The correction PDF is generated in the browser. This feature requires no new environment variables.
 
 The practice estimate uses six CEFR difficulty bands. It reports the highest consecutive band from A1 in which the student answered at least seven of ten questions correctly. Each topic is reported with its correct and total counts. [Bright Language describes its test as 120 randomized multiple-choice questions.](https://brightlanguage.com/fr/) The academy uses original questions and its own rubric, so results are practice estimates.
+
+## TEF Canada practice
+
+In the French student space, open **Tests de niveau → TEF Canada**. Expression orale and Expression écrite each have 20 original prompts in Section A and 20 in Section B. Writing drafts and the word count are available during the current practice session.
+
+Compréhension orale has five forms with 40 questions each and a 40-minute section timer. Students can replay each excerpt using a French device voice. Compréhension écrite has one 40-question form with a 60-minute section timer. Each question has four choices. Students can navigate between questions before finishing. The red **Terminer le test** button and timer expiry both open a raw practice score and full correction. No new environment variables are required.
+
+[See the TEF Canada task descriptions from Le français des affaires.](https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/tef-canada/)
