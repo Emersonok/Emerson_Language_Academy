@@ -23,6 +23,13 @@ async function proxy(request: NextRequest, { params }: { params: Promise<{ path:
   );
 
   if (!allowed) return Response.json({ detail: 'Endpoint not found.' }, { status: 404 });
+  // An anonymous session check does not need to wait for the backend to start.
+  if (resource === 'me' && !request.cookies.get('academy_session')?.value) {
+    return Response.json({ detail: 'Please sign in' }, {
+      status: 401,
+      headers: { 'cache-control': 'no-store' },
+    });
+  }
   if (method !== 'GET') {
     const host = request.headers.get('host');
     const protocol = request.headers.get('x-forwarded-proto') === 'https' ? 'https:' : request.nextUrl.protocol;
