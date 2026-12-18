@@ -181,3 +181,69 @@ button.end-test:focus-visible { outline: 3px solid #8e1a22; outline-offset: 3px;
 @media (max-width: 600px) { .tef-grid { grid-template-columns: minmax(0, 1fr); } }
 .tef ul { list-style: disc; padding-inline-start: 24px; }
 .tef-source { color: #176b63; text-decoration: underline; }
+
+.tef-speaking { display: grid; min-width: 0; gap: 18px; }
+.tef-speaking-instructions { display: grid; gap: 8px; line-height: 1.55; }
+.tef-speaking-hint summary { color: #176b63; font-weight: 700; cursor: pointer; }
+.tef-speaking-hint p { margin-top: 5px; }
+.tef-flyer {
+  --flyer-ink: #17304a;
+  --flyer-paper: #eaf1fa;
+  --flyer-accent: #c5d8ef;
+  margin: 0;
+  width: min(100%, 39rem);
+  justify-self: center;
+  overflow: hidden;
+  color: var(--flyer-ink);
+  border: 1px solid var(--flyer-ink);
+  background: var(--flyer-paper);
+  box-shadow: 4px 5px 0 var(--flyer-accent);
+}
+.tef-flyer--moss { --flyer-ink: #254634; --flyer-paper: #edf4e6; --flyer-accent: #ccdfc0; }
+.tef-flyer--plum { --flyer-ink: #47234e; --flyer-paper: #f8edf7; --flyer-accent: #e4c7df; }
+.tef-flyer--clay { --flyer-ink: #612b25; --flyer-paper: #fff0e7; --flyer-accent: #f2c9b4; }
+.tef-flyer--ocean { --flyer-ink: #154857; --flyer-paper: #e5f4f6; --flyer-accent: #b8dfe4; }
+.tef-flyer--gold { --flyer-ink: #574015; --flyer-paper: #fff6dd; --flyer-accent: #ecd196; }
+.tef-flyer-paper { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6rem, 32%); }
+.tef-flyer-copy { grid-row: 1; padding: clamp(16px, 4vw, 30px); display: grid; gap: 12px; overflow-wrap: anywhere; }
+.tef-flyer-publisher { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.tef-flyer h5 { font: bold clamp(1.35rem, 4vw, 2.4rem)/1.04 Georgia, serif; margin: 0; }
+.tef-flyer-copy .tef-flyer-detail { border-top: 1px solid currentColor; padding-top: 9px; font-size: 0.88rem; font-weight: 700; }
+.tef-flyer-art {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  position: relative;
+  min-height: 6.25rem;
+  background: repeating-linear-gradient(135deg, var(--flyer-accent) 0 1px, transparent 1px 10px);
+  overflow: hidden;
+}
+.tef-flyer-art span {
+  display: grid;
+  place-items: center;
+  width: 1.65em;
+  height: 1.65em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--flyer-accent);
+  font-size: clamp(32px, 8vw, 58px);
+  transform: rotate(-8deg);
+}
+.tef-flyer--layout-1 .tef-flyer-paper { grid-template-columns: minmax(6rem, 28%) minmax(0, 1fr); }
+.tef-flyer--layout-1 .tef-flyer-copy { grid-column: 2; }
+.tef-flyer--layout-2 .tef-flyer-paper { grid-template-columns: minmax(0, 1fr); }
+.tef-flyer--layout-2 .tef-flyer-copy { grid-row: 2; text-align: center; }
+.tef-flyer--layout-2 .tef-flyer-art { border-bottom: 1px solid currentColor; }
+.tef-flyer--layout-3 .tef-flyer-art { background: radial-gradient(circle, var(--flyer-ink) 0.7px, var(--flyer-accent) 1px) 0 0 / 8px 8px; }
+.tef-flyer--layout-3 .tef-flyer-art span { border-radius: 18%; transform: rotate(8deg); }
+.tef-flyer--part-b { border-radius: 14px; border-bottom-width: 5px; }
+.tef-flyer-contact { text-align: center; border-top: 1px dashed currentColor; }
+.tef-flyer-contact p { padding: 6px 8px; font-size: 0.85rem; font-weight: 700; }
+.tef-flyer-contact p span { white-space: nowrap; }
+.tef-flyer-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid currentColor; }
+.tef-flyer-tabs span { writing-mode: vertical-rl; transform: rotate(180deg); justify-self: stretch; display: grid; place-items: center; min-height: 5.6rem; font-size: 0.73rem; padding: 5px; white-space: nowrap; }
+.tef-flyer-tabs span + span { border-right: 1px dashed currentColor; }
+@media (max-width: 460px) {
+  .tef-flyer .tef-flyer-paper { grid-template-columns: minmax(0, 1fr); }
+  .tef-flyer .tef-flyer-copy { grid-column: 1; grid-row: 2; text-align: start; }
+}
