@@ -54,3 +54,14 @@ In the French student space, open **Tests de niveau → DELF** and pick A1, A2, 
 Each level also has two sets of 20 speaking topics and two sets of 20 writing topics. Speaking prompts include illustrated documents. Writing practice includes A1 registration forms and level-specific text tasks with word counts. A teacher can use the linked official speaking and writing grids and enter marks in the session scorecard. The scorecard applies the official passing rule of at least 50/100 overall and at least 5/25 per skill. Comprehension practice scores are calculated with equally weighted academy questions and scaled to 25.
 
 [Official DELF tout public guidance and samples](https://www.france-education-international.fr/diplome/delf-tout-public)
+
+## DALF practice
+
+Open **Français → Tests de niveau → DALF**, then choose C1 or C2.
+
+- **C1** has five 40-question listening tests (40 minutes) and five 40-question reading tests (50 minutes). Multiple-choice questions score automatically. Students compare open responses against the model answers and mark them before saving the score. Corrections and topic feedback are downloadable as a PDF. C1 also has 40 speaking topics and 40 writing topics. Writing pairs a 200–240-word synthesis with an argument of at least 250 words.
+- **C2** has 40 integrated listening/speaking topics and 40 integrated reading/writing topics. Oral tasks combine two listens, a summary, a personal presentation and a debate. Written tasks use a source dossier and a minimum of 700 words. The original teaching dossiers and audio are shorter than official full-length C2 materials.
+
+The DALF scorecard applies 50/100 overall, with a minimum of 5/25 in each of four C1 skills or 10/50 in each of two C2 integrated exams. The comprehension scores use an equally weighted practice scale. Production marks are entered after assessment by a teacher. No new environment variables are needed.
+
+[Official DALF C1](https://www.france-education-international.fr/article/dalf-c1) · [Official DALF C2](https://www.france-education-international.fr/article/dalf-c2)
