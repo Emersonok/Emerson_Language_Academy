@@ -247,3 +247,11 @@ button.end-test:focus-visible { outline: 3px solid #8e1a22; outline-offset: 3px;
   .tef-flyer .tef-flyer-paper { grid-template-columns: minmax(0, 1fr); }
   .tef-flyer .tef-flyer-copy { grid-column: 1; grid-row: 2; text-align: start; }
 }
+
+.delf-instructions { list-style: decimal; padding-inline-start: 24px; }
+.delf-instructions li + li { margin-top: 5px; }
+.delf-document { white-space: pre-line; }
+.delf-scores, .delf-form { display: grid; gap: 10px; }
+.delf-scores { border-top: 1px solid #cbd5e1; padding-top: 16px; }
+.delf-grade-input input { max-width: 7rem; }
+.delf-grade-input a { display: inline-block; margin-top: 4px; }

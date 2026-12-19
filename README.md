@@ -46,3 +46,11 @@ In the French student space, open **Tests de niveau → TEF Canada**. Expression
 Compréhension orale has five forms with 40 questions each and a 40-minute section timer. Students can replay each excerpt using a French device voice. Compréhension écrite has five 40-question forms with a 60-minute section timer. Each question has four choices. Students can navigate between questions before finishing. The red **Terminer le test** button and timer expiry both open a raw practice score, a CEFR practice estimate, skill feedback, and a full correction with a PDF download. The raw score uses the published TEF rule of one point per correct response and zero otherwise. The academy estimate requires six out of eight correct in each consecutive practice band from A1 to C1. The academy questions do not produce an official score out of 699 or an NCLC equivalence. No new environment variables are required.
 
 [See the TEF Canada task descriptions from Le français des affaires.](https://www.lefrancaisdesaffaires.fr/candidat/test-evaluation-francais/tef-canada/)
+
+## DELF tout public practice
+
+In the French student space, open **Tests de niveau → DELF** and pick A1, A2, B1, or B2. Each level has five 40-question listening tests and five 40-question reading tests. The timers follow the published durations for each level. The academy uses more practice questions than a standard DELF paper. The listening clips use the browser's French speech voice. Results include skill feedback, full corrections, and a PDF download.
+
+Each level also has two sets of 20 speaking topics and two sets of 20 writing topics. Speaking prompts include illustrated documents. Writing practice includes A1 registration forms and level-specific text tasks with word counts. A teacher can use the linked official speaking and writing grids and enter marks in the session scorecard. The scorecard applies the official passing rule of at least 50/100 overall and at least 5/25 per skill. Comprehension practice scores are calculated with equally weighted academy questions and scaled to 25.
+
+[Official DELF tout public guidance and samples](https://www.france-education-international.fr/diplome/delf-tout-public)
