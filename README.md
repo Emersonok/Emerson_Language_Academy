@@ -65,3 +65,11 @@ Open **Français → Tests de niveau → DALF**, then choose C1 or C2.
 The DALF scorecard applies 50/100 overall, with a minimum of 5/25 in each of four C1 skills or 10/50 in each of two C2 integrated exams. The comprehension scores use an equally weighted practice scale. Production marks are entered after assessment by a teacher. No new environment variables are needed.
 
 [Official DALF C1](https://www.france-education-international.fr/article/dalf-c1) · [Official DALF C2](https://www.france-education-international.fr/article/dalf-c2)
+
+## TCF Canada practice
+
+Open **Français → Tests de niveau → TCF Canada**. Listening and reading each include five 39-question forms with four options per item. Listening uses one playback per question and a 35-minute timer. Reading has a 60-minute timer. The comprehension report contains a raw score, a CEFR practice estimate, skills feedback, and downloadable corrections. The practice estimate requires 70% correct in each consecutive academy difficulty band, starting at A1. Official TCF and NCLC scores require official testing.
+
+Speaking and writing each have 20 simulations with the three official task types. Speaking includes a two-minute interview, a two-minute preparation period followed by a three-minute-thirty interaction, and a four-minute-thirty opinion task. Writing has a shared 60-minute timer and task-specific word counts. The practice app provides a self-review checklist for production tasks. A human assessment is needed for a production grade.
+
+[France Éducation international TCF Canada format](https://www.france-education-international.fr/test/tcf-canada)
