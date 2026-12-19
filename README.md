@@ -54,3 +54,11 @@ In the French student space, open **Tests de niveau → DELF** and pick A1, A2, 
 Each level also has two sets of 20 speaking topics and two sets of 20 writing topics. Speaking prompts include illustrated documents. Writing practice includes A1 registration forms and level-specific text tasks with word counts. A teacher can use the linked official speaking and writing grids and enter marks in the session scorecard. The scorecard applies the official passing rule of at least 50/100 overall and at least 5/25 per skill. Comprehension practice scores are calculated with equally weighted academy questions and scaled to 25.
 
 [Official DELF tout public guidance and samples](https://www.france-education-international.fr/diplome/delf-tout-public)
+
+## TCF Canada practice
+
+Open **Français → Tests de niveau → TCF Canada**. Listening and reading each include five 39-question forms with four options per item. Listening uses one playback per question and a 35-minute timer. Reading has a 60-minute timer. The comprehension report contains a raw score, a CEFR practice estimate, skills feedback, and downloadable corrections. The practice estimate requires 70% correct in each consecutive academy difficulty band, starting at A1. Official TCF and NCLC scores require official testing.
+
+Speaking and writing each have 20 simulations with the three official task types. Speaking includes a two-minute interview, a two-minute preparation period followed by a three-minute-thirty interaction, and a four-minute-thirty opinion task. Writing has a shared 60-minute timer and task-specific word counts. The practice app provides a self-review checklist for production tasks. A human assessment is needed for a production grade.
+
+[France Éducation international TCF Canada format](https://www.france-education-international.fr/test/tcf-canada)

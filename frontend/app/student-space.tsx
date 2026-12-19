@@ -8,6 +8,7 @@ import WritingLibrary from './writing/library';
 import BrightPractice from './bright/practice';
 import TefPractice from './tef/practice';
 import DelfPractice from './delf/practice';
+import TcfPractice from './tcf/practice';
 import GrammarTips from './tips/library';
 
 type Activity = {
@@ -48,7 +49,7 @@ const studentCopy = {
     examsTitle: 'Examens proposés',
     activities: [
       { id: 'mind-game', title: 'Jeu de mémoire', description: 'Mémorisez des mots français, puis écrivez-les de mémoire avant de perdre toutes vos vies.' },
-      { id: 'proficiency', title: 'Tests de niveau', description: 'Découvrez les examens et choisissez celui que vous souhaitez préparer.', exams: ['DELF', 'DALF', 'Bright French Test', 'TEF Canada', 'TCF'] },
+      { id: 'proficiency', title: 'Tests de niveau', description: 'Découvrez les examens et choisissez celui que vous souhaitez préparer.', exams: ['DELF', 'DALF', 'Bright French Test', 'TEF Canada', 'TCF Canada'] },
       { id: 'grammar', title: 'Exercices de grammaire', description: 'Entraînez-vous à utiliser les temps, les accords et la structure des phrases en français.' },
       { id: 'tips', title: 'Conseils de grammaire', description: 'Consultez les règles de grammaire française, leurs exemples et les erreurs fréquentes à corriger.' },
       { id: 'vocabulary', title: 'Vocabulaire et expressions', description: 'Apprenez des mots utiles et des expressions du quotidien en contexte.' },
@@ -68,7 +69,7 @@ export type StudentLanguage = keyof typeof studentCopy;
 function ActivityMenu({ language }: { language: StudentLanguage }) {
   const copy = studentCopy[language];
   const [activity, setActivity] = useState<Activity | null>(null);
-  const [exam, setExam] = useState<'bright' | 'tef' | 'delf' | null>(null);
+  const [exam, setExam] = useState<'bright' | 'tef' | 'delf' | 'tcf' | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const lastButton = useRef<HTMLButtonElement | null>(null);
 
@@ -94,13 +95,14 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
         {activity.id === 'proficiency' && exam === 'bright' && <BrightPractice language={language} />}
         {activity.id === 'proficiency' && exam === 'tef' && <TefPractice />}
         {activity.id === 'proficiency' && exam === 'delf' && <DelfPractice />}
+        {activity.id === 'proficiency' && exam === 'tcf' && <TcfPractice />}
         {exam && <button type="button" className="secondary exam-back" onClick={() => setExam(null)}>{copy.examsTitle}</button>}
         {activity.exams && !exam && (
           <>
             <h3>{copy.examsTitle}</h3>
             <ul className="exam-list">
               {activity.exams.map(name => {
-                const practice = name.startsWith('Bright') ? 'bright' : name === 'TEF Canada' ? 'tef' : name === 'DELF' ? 'delf' : null;
+                const practice = name.startsWith('Bright') ? 'bright' : name === 'TEF Canada' ? 'tef' : name === 'DELF' ? 'delf' : name === 'TCF Canada' ? 'tcf' : null;
                 return <li key={name}>{practice ? <button onClick={() => setExam(practice)}>{name}</button> : <>{name} · {copy.comingSoon}</>}</li>;
               })}
             </ul>
