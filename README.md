@@ -73,3 +73,11 @@ Open **Français → Tests de niveau → TCF Canada**. Listening and reading eac
 Speaking and writing each have 20 simulations with the three official task types. Speaking includes a two-minute interview, a two-minute preparation period followed by a three-minute-thirty interaction, and a four-minute-thirty opinion task. Writing has a shared 60-minute timer and task-specific word counts. The practice app provides a self-review checklist for production tasks. A human assessment is needed for a production grade.
 
 [France Éducation international TCF Canada format](https://www.france-education-international.fr/test/tcf-canada)
+
+## TOEFL iBT practice
+
+Open **English → Proficiency Tests → TOEFL**. This module uses the ETS task types and approximate base timings introduced in 2026. There are five 50-item Reading tests, five 47-item Listening tests, 20 12-item Writing sets, and 20 11-item Speaking sets. Each timed test can be ended early and includes downloadable review. Listening and Speaking use an English device voice, with one playback per recording.
+
+The Academy uses original fixed-form practice items. It grades Reading, Listening and sentence-building by raw marks and provides review guidance for open writing and speaking. Responses spoken aloud are assessed by a teacher or practice partner. Official TOEFL section and overall scores use ETS's 1–6 scale.
+
+[ETS TOEFL iBT format](https://www.ets.org/toefl/test-takers/ibt/about/content.html) · [ETS score reporting](https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html)

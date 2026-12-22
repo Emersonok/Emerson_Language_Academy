@@ -10,6 +10,7 @@ import TefPractice from './tef/practice';
 import DelfPractice from './delf/practice';
 import DalfPractice from './dalf/practice';
 import TcfPractice from './tcf/practice';
+import ToeflPractice from './toefl/practice';
 import GrammarTips from './tips/library';
 
 type Activity = {
@@ -70,7 +71,7 @@ export type StudentLanguage = keyof typeof studentCopy;
 function ActivityMenu({ language }: { language: StudentLanguage }) {
   const copy = studentCopy[language];
   const [activity, setActivity] = useState<Activity | null>(null);
-  const [exam, setExam] = useState<'bright' | 'tef' | 'delf' | 'dalf' | 'tcf' | null>(null);
+  const [exam, setExam] = useState<'bright' | 'tef' | 'delf' | 'dalf' | 'tcf' | 'toefl' | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const lastButton = useRef<HTMLButtonElement | null>(null);
 
@@ -98,13 +99,14 @@ function ActivityMenu({ language }: { language: StudentLanguage }) {
         {activity.id === 'proficiency' && exam === 'delf' && <DelfPractice />}
         {activity.id === 'proficiency' && exam === 'dalf' && <DalfPractice />}
         {activity.id === 'proficiency' && exam === 'tcf' && <TcfPractice />}
+        {activity.id === 'proficiency' && exam === 'toefl' && <ToeflPractice />}
         {exam && <button type="button" className="secondary exam-back" onClick={() => setExam(null)}>{copy.examsTitle}</button>}
         {activity.exams && !exam && (
           <>
             <h3>{copy.examsTitle}</h3>
             <ul className="exam-list">
               {activity.exams.map(name => {
-                const practice = name.startsWith('Bright') ? 'bright' : name === 'TEF Canada' ? 'tef' : name === 'DELF' ? 'delf' : name === 'DALF' ? 'dalf' : name === 'TCF Canada' ? 'tcf' : null;
+                const practice = name.startsWith('Bright') ? 'bright' : name === 'TEF Canada' ? 'tef' : name === 'DELF' ? 'delf' : name === 'DALF' ? 'dalf' : name === 'TCF Canada' ? 'tcf' : name === 'TOEFL' ? 'toefl' : null;
                 return <li key={name}>{practice ? <button onClick={() => setExam(practice)}>{name}</button> : <>{name} · {copy.comingSoon}</>}</li>;
               })}
             </ul>
