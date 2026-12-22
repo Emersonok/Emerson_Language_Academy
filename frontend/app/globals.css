@@ -257,3 +257,14 @@ button.end-test:focus-visible { outline: 3px solid #8e1a22; outline-offset: 3px;
 .delf-grade-input a { display: inline-block; margin-top: 4px; }
 .dalf-draft { display: grid; gap: 6px; }
 .tef-correction button[aria-pressed="true"] { background: #176b63; color: white; }
+
+.ielts-data { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ielts-data caption { font-weight: 700; margin-bottom: 6px; text-align: start; }
+.ielts-data th, .ielts-data td { padding: 8px; border: 1px solid #cbd5e1; text-align: start; }
+.ielts-data thead { background: #e8effa; }
+.ielts-chart { display: grid; gap: 12px; border: 1px solid #cbd5e1; padding: 12px; }
+.ielts-chart figcaption { font-weight: 700; }
+.ielts-chart-row { display: grid; align-items: center; grid-template-columns: 4ch minmax(0, 1fr) 4ch; gap: 8px; font-variant-numeric: tabular-nums; }
+.ielts-bar { min-height: 12px; background: #3a788d; }
+.ielts-bar-1 { background: #92544e; }
+.ielts-bar-2 { background: #426c49; }
