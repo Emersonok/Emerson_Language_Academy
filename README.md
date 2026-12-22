@@ -81,3 +81,11 @@ Open **English → Proficiency Tests → IELTS**. There are five forms each for 
 Speaking and Academic Writing each have 20 practice sets. Speaking has an interview, a cue card with preparation time and a follow-up discussion. Writing uses a shared 60-minute timer for a data summary (at least 150 words) and an essay (at least 250 words). The app provides production review guidance and links to the official band descriptors for teacher assessment.
 
 [IELTS Academic format](https://ielts.org/take-a-test/test-types/ielts-academic-test) · [IELTS scoring](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail)
+
+## TOEFL iBT practice
+
+Open **English → Proficiency Tests → TOEFL**. This module uses the ETS task types and approximate base timings introduced in 2026. There are five 50-item Reading tests, five 47-item Listening tests, 20 12-item Writing sets, and 20 11-item Speaking sets. Each timed test can be ended early and includes downloadable review. Listening and Speaking use an English device voice, with one playback per recording.
+
+The Academy uses original fixed-form practice items. It grades Reading, Listening and sentence-building by raw marks and provides review guidance for open writing and speaking. Responses spoken aloud are assessed by a teacher or practice partner. Official TOEFL section and overall scores use ETS's 1–6 scale.
+
+[ETS TOEFL iBT format](https://www.ets.org/toefl/test-takers/ibt/about/content.html) · [ETS score reporting](https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html)
