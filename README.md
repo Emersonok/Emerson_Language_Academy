@@ -74,6 +74,14 @@ Speaking and writing each have 20 simulations with the three official task types
 
 [France Éducation international TCF Canada format](https://www.france-education-international.fr/test/tcf-canada)
 
+## IELTS Academic practice
+
+Open **English → Proficiency Tests → IELTS**. There are five forms each for Listening and Academic Reading, with 40 questions per form. Listening uses four recordings, browser English voices, one play per recording and a 30-minute timer for direct on-screen answers. Reading uses three passages and a 60-minute timer. The practice passages and recordings are shorter than full-length IELTS materials. Results include item corrections, a PDF, skill feedback and a reference range based on IELTS's published average raw-score anchors.
+
+Speaking and Academic Writing each have 20 practice sets. Speaking has an interview, a cue card with preparation time and a follow-up discussion. Writing uses a shared 60-minute timer for a data summary (at least 150 words) and an essay (at least 250 words). The app provides production review guidance and links to the official band descriptors for teacher assessment.
+
+[IELTS Academic format](https://ielts.org/take-a-test/test-types/ielts-academic-test) · [IELTS scoring](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail)
+
 ## TOEFL iBT practice
 
 Open **English → Proficiency Tests → TOEFL**. This module uses the ETS task types and approximate base timings introduced in 2026. There are five 50-item Reading tests, five 47-item Listening tests, 20 12-item Writing sets, and 20 11-item Speaking sets. Each timed test can be ended early and includes downloadable review. Listening and Speaking use an English device voice, with one playback per recording.
